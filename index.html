@@ -1,2569 +1,2109 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="google-site-verification" content="QSxKsbenQcwtgrZhwROx-0cGTp7rFw3haaz_zvD1wCw">
-  <title>Aditya Verse — Aditya Kumar Jha | Digital Creator</title>
-  <meta name="description" content="Aditya Verse 2.0 — the digital portfolio of Aditya Kumar Jha. Explore web design, projects, services, cricket and creative work.">
-  <meta name="keywords" content="Aditya Kumar Jha, Aditya Verse, web designer, website development, cricket portfolio, HTML CSS JavaScript">
-  <meta name="author" content="Aditya Kumar Jha">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://aditya-verse.netlify.app/">
-  <meta name="theme-color" content="#e32636">
-  <meta property="og:title" content="Aditya Verse — Your Vision. My Digital Creation.">
-  <meta property="og:description" content="Explore the world of Aditya Kumar Jha: web design, projects, cricket and creativity.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://aditya-verse.netlify.app/">
-  <meta property="og:image" content="https://aditya-verse.netlify.app/profile.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --bg:#090909;
-      --surface:#111;
-      --surface2:#171717;
-      --text:#f5f2ed;
-      --muted:#aaa39a;
-      --red:#e32636;
-      --gold:#d6ad62;
-      --line:rgba(255,255,255,.12);
-      --max:1160px;
-      --ease:cubic-bezier(.2,.75,.2,1)
-    }
-
-    *{
-      box-sizing:border-box;
-      margin:0;
-      padding:0
-    }
-
-    html{
-      scroll-behavior:smooth;
-      scroll-padding-top:90px
-    }
-
-    body{
-      font-family:'DM Sans',sans-serif;
-      background:var(--bg);
-      color:var(--text);
-      line-height:1.65;
-      overflow-x:hidden
-    }
-
-    body.light{
-      --bg:#f5f2ee;
-      --surface:#fff;
-      --surface2:#eee9e3;
-      --text:#171513;
-      --muted:#625d58;
-      --line:rgba(0,0,0,.13)
-    }
-
-    a{
-      color:inherit;
-      text-decoration:none
-    }
-
-    button{
-      font:inherit
-    }
-
-    button,a{
-      -webkit-tap-highlight-color:transparent
-    }
-
-    img{
-      display:block;
-      max-width:100%
-    }
-
-    ::selection{
-      background:var(--red);
-      color:#fff
-    }
-
-    .container{
-      width:min(var(--max),90%);
-      margin:auto
-    }
-
-    .section{
-      padding:104px 0;
-      position:relative
-    }
-
-    .eyebrow{
-      font-size:10px;
-      font-weight:800;
-      letter-spacing:3px;
-      color:var(--gold);
-      text-transform:uppercase
-    }
-
-    .section-head{
-      max-width:700px;
-      margin:0 auto 48px;
-      text-align:center
-    }
-
-    .section-head h2{
-      font:800 clamp(32px,5vw,52px)/1.12 Manrope,sans-serif;
-      letter-spacing:-1.8px;
-      margin:12px 0
-    }
-
-    .section-head p{
-      font-size:14px;
-      color:var(--muted);
-      max-width:580px;
-      margin:auto
-    }
-
-    .accent{
-      color:var(--red)
-    }
-
-    .gold{
-      color:var(--gold)
-    }
-
-    /* LOADER */
-
-    #loader{
-      position:fixed;
-      inset:0;
-      z-index:9999;
-      background:#080808;
-      display:grid;
-      place-items:center;
-      transition:opacity .6s,visibility .6s
-    }
-
-    #loader.done{
-      opacity:0;
-      visibility:hidden
-    }
-
-    .loader-mark{
-      font:800 34px Manrope;
-      letter-spacing:5px
-    }
-
-    .loader-mark span{
-      color:var(--red)
-    }
-
-    .loader-line{
-      width:170px;
-      height:2px;
-      background:#292929;
-      margin:18px auto;
-      overflow:hidden
-    }
-
-    .loader-line:after{
-      content:"";
-      display:block;
-      width:40%;
-      height:100%;
-      background:var(--gold);
-      animation:loading 1s infinite
-    }
-
-    @keyframes loading{
-      to{transform:translateX(430%)}
-    }
-
-    #progress{
-      position:fixed;
-      z-index:1200;
-      top:0;
-      left:0;
-      width:0;
-      height:2px;
-      background:linear-gradient(90deg,var(--red),var(--gold))
-    }
-
-    .ambient{
-      position:fixed;
-      z-index:-1;
-      pointer-events:none;
-      width:380px;
-      height:380px;
-      border-radius:50%;
-      filter:blur(140px);
-      opacity:.09
-    }
-
-    .ambient.a{
-      background:var(--red);
-      top:5%;
-      left:-250px
-    }
-
-    .ambient.b{
-      background:var(--gold);
-      right:-260px;
-      top:55%
-    }
-
-    /* NAVIGATION */
-
-    header{
-      position:fixed;
-      z-index:1100;
-      top:0;
-      left:0;
-      width:100%;
-      border-bottom:1px solid var(--line);
-      background:rgba(9,9,9,.84);
-      backdrop-filter:blur(18px)
-    }
-
-    body.light header{
-      background:rgba(245,242,238,.9)
-    }
-
-    .nav{
-      height:76px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:22px
-    }
-
-    .brand{
-      font:800 22px Manrope;
-      letter-spacing:-1px
-    }
-
-    .brand span{
-      color:var(--red)
-    }
-
-    .nav-links{
-      display:flex;
-      align-items:center;
-      gap:22px;
-      list-style:none
-    }
-
-    .nav-links a{
-      font-size:11px;
-      font-weight:700;
-      color:var(--muted);
-      transition:color .2s
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active{
-      color:var(--gold)
-    }
-
-    .nav-actions{
-      display:flex;
-      gap:9px;
-      align-items:center
-    }
-
-    .icon-btn{
-      width:38px;
-      height:38px;
-      border:1px solid var(--line);
-      border-radius:50%;
-      background:transparent;
-      color:var(--text);
-      cursor:pointer
-    }
-
-    .menu-btn{
-      display:none
-    }
-
-    /* HERO */
-
-    .hero{
-      min-height:100svh;
-      padding:145px 0 85px;
-      display:flex;
-      align-items:center;
-      background:radial-gradient(
-        ellipse at 75% 38%,
-        rgba(227,38,54,.10),
-        transparent 44%
-      )
-    }
-
-    .hero-grid{
-      display:grid;
-      grid-template-columns:1.12fr .88fr;
-      align-items:center;
-      gap:60px
-    }
-
-    .availability{
-      display:inline-flex;
-      align-items:center;
-      gap:9px;
-      padding:8px 12px;
-      border:1px solid rgba(214,173,98,.35);
-      border-radius:99px;
-      color:var(--gold);
-      font-size:10px;
-      letter-spacing:1.4px;
-      font-weight:700;
-      margin-bottom:25px
-    }
-
-    .live-dot{
-      width:6px;
-      height:6px;
-      border-radius:50%;
-      background:#66cf8b;
-      box-shadow:0 0 10px #66cf8b
-    }
-
-    .hero h1{
-      font:800 clamp(48px,7vw,86px)/.99 Manrope;
-      letter-spacing:-4px
-    }
-
-    .hero h1 .line2{
-      color:var(--gold)
-    }
-
-    .hero-role{
-      font-size:20px;
-      color:var(--red);
-      font-weight:700;
-      margin:18px 0 12px;
-      min-height:32px
-    }
-
-    .hero-copy{
-      max-width:580px;
-      color:var(--muted);
-      font-size:15px;
-      margin-bottom:27px
-    }
-
-    .actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap:11px
-    }
-
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      padding:12px 20px;
-      border:1px solid var(--red);
-      background:var(--red);
-      color:#fff;
-      font-size:12px;
-      font-weight:800;
-      border-radius:4px;
-      transition:
-        transform .25s var(--ease),
-        background .25s,
-        color .25s,
-        border-color .25s
-    }
-
-    .btn:hover{
-      transform:translateY(-3px);
-      background:transparent;
-      color:var(--text)
-    }
-
-    .btn.secondary{
-      border-color:var(--line);
-      background:transparent;
-      color:var(--text)
-    }
-
-    .btn.secondary:hover{
-      border-color:var(--gold);
-      color:var(--gold)
-    }
-
-    .social-row{
-      display:flex;
-      gap:9px;
-      margin-top:27px
-    }
-
-    .social-row a{
-      width:35px;
-      height:35px;
-      border:1px solid var(--line);
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      color:var(--gold);
-      font-size:10px;
-      font-weight:800;
-      transition:.25s
-    }
-
-    .social-row a:hover{
-      background:var(--red);
-      border-color:var(--red);
-      color:#fff;
-      transform:translateY(-3px)
-    }
-
-    /* PORTRAIT */
-
-    .visual{
-      position:relative;
-      min-height:420px;
-      display:grid;
-      place-items:center
-    }
-
-    .portrait-frame{
-      width:min(330px,76vw);
-      aspect-ratio:4/5;
-      position:relative;
-      padding:10px;
-      border:1px solid rgba(214,173,98,.45);
-      background:linear-gradient(
-        145deg,
-        rgba(227,38,54,.14),
-        rgba(214,173,98,.04)
-      );
-      transform:rotate(2deg)
-    }
-
-    .portrait-frame:before{
-      content:"";
-      position:absolute;
-      inset:18px -17px -17px 18px;
-      border:1px solid rgba(227,38,54,.55);
-      z-index:-1
-    }
-
-    .portrait-inner{
-      height:100%;
-      width:100%;
-      background:linear-gradient(145deg,#241719,#101010);
-      overflow:hidden;
-      display:grid;
-      place-items:center
-    }
-
-    .portrait-inner img{
-      width:100%;
-      height:100%;
-      object-fit:cover
-    }
-
-    .initials{
-      font:800 76px Manrope;
-      color:var(--gold)
-    }
-
-    .visual-caption{
-      position:absolute;
-      bottom:17px;
-      left:0;
-      background:var(--surface);
-      border:1px solid var(--line);
-      padding:12px 16px;
-      font-size:10px;
-      letter-spacing:1.5px;
-      color:var(--gold);
-      box-shadow:0 12px 35px #0005
-    }
-
-    .visual-number{
-      position:absolute;
-      top:18px;
-      right:0;
-      font:800 11px Manrope;
-      letter-spacing:2px;
-      color:var(--muted);
-      writing-mode:vertical-rl
-    }
-
-    /* TICKER */
-
-    .ticker{
-      border-block:1px solid rgba(214,173,98,.24);
-      background:#120c0d;
-      overflow:hidden;
-      padding:15px 0
-    }
-
-    .ticker-track{
-      display:flex;
-      width:max-content;
-      animation:ticker 34s linear infinite
-    }
-
-    .ticker span{
-      padding:0 28px;
-      font-size:10px;
-      letter-spacing:3px;
-      font-weight:800;
-      color:var(--gold)
-    }
-
-    .ticker:hover .ticker-track{
-      animation-play-state:paused
-    }
-
-    @keyframes ticker{
-      to{transform:translateX(-50%)}
-    }
-
-    /* GRIDS AND CARDS */
-
-    .grid2{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:22px
-    }
-
-    .grid3{
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:18px
-    }
-
-    .grid4{
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:14px
-    }
-
-    .card{
-      background:var(--surface);
-      border:1px solid var(--line);
-      padding:25px;
-      border-radius:8px;
-      transition:
-        transform .3s var(--ease),
-        border-color .3s,
-        background .3s
-    }
-
-    .card:hover{
-      transform:translateY(-6px);
-      border-color:rgba(214,173,98,.5)
-    }
-
-    .card h3{
-      font:700 17px Manrope;
-      margin:8px 0
-    }
-
-    .card p{
-      color:var(--muted);
-      font-size:13px
-    }
-
-    .card-icon{
-      font-size:26px;
-      color:var(--gold);
-      margin-bottom:12px
-    }
-
-    /* ABOUT */
-
-    .about-intro{
-      padding:32px;
-      background:linear-gradient(145deg,#1b1112,#111);
-      border:1px solid rgba(214,173,98,.28);
-      border-radius:8px;
-      min-height:100%
-    }
-
-    .about-intro .monogram{
-      font:800 68px Manrope;
-      color:rgba(214,173,98,.18);
-      line-height:1
-    }
-
-    .about-intro h3{
-      font:700 26px Manrope;
-      color:var(--gold);
-      margin:12px 0 5px
-    }
-
-    .about-intro p{
-      font-size:13px;
-      color:#bdb4ac
-    }
-
-    .about-copy h3{
-      font:800 24px Manrope;
-      margin:4px 0 13px
-    }
-
-    .about-copy p{
-      color:var(--muted);
-      font-size:14px;
-      margin-bottom:13px
-    }
-
-    .info-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
-      margin-top:20px
-    }
-
-    .info-cell{
-      background:var(--surface2);
-      border:1px solid var(--line);
-      padding:12px;
-      border-radius:5px
-    }
-
-    .info-cell small{
-      display:block;
-      color:var(--gold);
-      font-size:9px;
-      letter-spacing:1.5px;
-      text-transform:uppercase
-    }
-
-    .info-cell b{
-      font-size:12px
-    }
-
-    /* STATISTICS */
-
-    .stats-band{
-      background:linear-gradient(
-        180deg,
-        transparent,
-        rgba(227,38,54,.045),
-        transparent
-      )
-    }
-
-    .stat{
-      padding:23px 12px;
-      text-align:center;
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:7px
-    }
-
-    .stat strong{
-      display:block;
-      font:800 clamp(27px,4vw,40px) Manrope;
-      color:var(--gold)
-    }
-
-    .stat span{
-      display:block;
-      color:var(--muted);
-      font-size:10px;
-      letter-spacing:1.4px;
-      margin-top:5px
-    }
-
-    /* CRICKET */
-
-    .cricket-head{
-      padding:25px;
-      border:1px solid rgba(214,173,98,.28);
-      background:linear-gradient(110deg,#201011,#111);
-      text-align:center;
-      border-radius:8px;
-      margin-bottom:20px
-    }
-
-    .cricket-head h3{
-      font:800 23px Manrope;
-      color:var(--gold)
-    }
-
-    .cricket-head p{
-      font-size:10px;
-      letter-spacing:2px;
-      color:#b7ada5
-    }
-
-    .cricket-head .jersey{
-      margin-top:8px;
-      color:var(--gold)
-    }
-
-    .data-row{
-      display:flex;
-      justify-content:space-between;
-      gap:15px;
-      padding:11px 0;
-      border-bottom:1px solid var(--line);
-      font-size:12px
-    }
-
-    .data-row:last-child{
-      border:0
-    }
-
-    .data-row span{
-      color:var(--muted)
-    }
-
-    .data-row b{
-      text-align:right
-    }
-
-    .note{
-      font-size:10px;
-      color:var(--muted);
-      text-align:center;
-      margin-top:15px
-    }
-
-    /* SERVICES */
-
-    .service-card{
-      min-height:190px
-    }
-
-    .service-card h3{
-      margin:6px 0 8px
-    }
-
-    /* PRICING */
-
-    .price-card{
-      text-align:center;
-      position:relative;
-      overflow:hidden
-    }
-
-    .price-card.featured{
-      border-color:var(--gold)
-    }
-
-    .price{
-      font:800 32px Manrope;
-      color:var(--gold);
-      margin:10px 0
-    }
-
-    .price-card ul{
-      list-style:none;
-      text-align:left;
-      margin:15px 0 20px
-    }
-
-    .price-card li{
-      font-size:12px;
-      color:var(--muted);
-      padding:5px 0
-    }
-
-    .price-card li:before{
-      content:'✓ ';
-      color:var(--gold);
-      font-weight:900
-    }
-
-    .popular{
-      position:absolute;
-      top:14px;
-      right:-29px;
-      transform:rotate(38deg);
-      background:var(--gold);
-      color:#18120a;
-      padding:4px 31px;
-      font-size:9px;
-      font-weight:900
-    }
-
-    .project-card{
-      display:flex;
-      flex-direction:column;
-      min-height:270px
-    }
-
-    .project-index{
-      font:800 11px Manrope;
-      letter-spacing:2px;
-      color:var(--red)
-    }
-
-    .project-card h3{
-      margin:14px 0 8px
-    }
-
-    .project-card p{
-      flex:1;
-      margin-bottom:20px
-    }
-
-    .project-card .btn{
-      align-self:flex-start
-    }
-
-    /* SKILLS */
-
-    .skill-list{
-      display:grid;
-      gap:18px
-    }
-
-    .skill-top{
-      display:flex;
-      justify-content:space-between;
-      font-size:12px;
-      margin-bottom:7px
-    }
-
-    .skill-top span:last-child{
-      color:var(--gold)
-    }
-
-    .skill-track{
-      height:4px;
-      background:var(--surface2);
-      overflow:hidden
-    }
-
-    .skill-fill{
-      height:100%;
-      width:0;
-      background:linear-gradient(90deg,var(--red),var(--gold));
-      transition:width 1.2s var(--ease)
-    }
-
-    /* TIMELINE */
-
-    .timeline{
-      position:relative;
-      max-width:780px;
-      margin:auto
-    }
-
-    .timeline:before{
-      content:"";
-      position:absolute;
-      left:13px;
-      top:8px;
-      bottom:8px;
-      width:1px;
-      background:rgba(214,173,98,.35)
-    }
-
-    .timeline-item{
-      position:relative;
-      padding:0 0 28px 48px
-    }
-
-    .timeline-item:before{
-      content:"";
-      position:absolute;
-      left:7px;
-      top:7px;
-      width:13px;
-      height:13px;
-      border-radius:50%;
-      background:var(--red);
-      border:2px solid var(--bg);
-      box-shadow:0 0 0 1px var(--gold)
-    }
-
-    .timeline-item h3{
-      font:700 16px Manrope
-    }
-
-    .timeline-item p{
-      font-size:13px;
-      color:var(--muted);
-      margin-top:5px
-    }
-
-    .timeline-item small{
-      color:var(--gold);
-      font-size:9px;
-      letter-spacing:2px;
-      font-weight:800
-    }
-
-    /* PROCESS AND GOALS */
-
-    .process-step{
-      text-align:center
-    }
-
-    .step-no{
-      width:38px;
-      height:38px;
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      margin:0 auto 13px;
-      background:var(--red);
-      color:#fff;
-      font-weight:800
-    }
-
-    .goal-row{
-      display:flex;
-      align-items:center;
-      gap:17px;
-      margin:12px 0
-    }
-
-    .goal-row .card-icon{
-      margin:0
-    }
-
-    /* CONTACT */
-
-    .contact-panel{
-      padding:48px 24px;
-      border:1px solid rgba(214,173,98,.32);
-      border-radius:9px;
-      text-align:center;
-      background:
-        radial-gradient(
-          ellipse at center,
-          rgba(227,38,54,.1),
-          transparent 68%
-        ),
-        var(--surface)
-    }
-
-    .contact-panel h2{
-      font:800 clamp(28px,4vw,42px) Manrope;
-      margin:12px 0
-    }
-
-    .contact-panel p{
-      max-width:620px;
-      margin:0 auto 22px;
-      color:var(--muted);
-      font-size:13px
-    }
-
-    .email{
-      display:block;
-      color:var(--gold);
-      font-weight:700;
-      font-size:13px;
-      margin-top:15px
-    }
-
-    /* FOOTER */
-
-    .footer{
-      border-top:1px solid var(--line);
-      padding:32px 0;
-      text-align:center;
-      color:var(--muted);
-      font-size:11px
-    }
-
-    .footer-brand{
-      font:800 21px Manrope;
-      color:var(--text);
-      margin-bottom:8px
-    }
-
-    .footer-brand span{
-      color:var(--red)
-    }
-
-    .footer a{
-      color:var(--gold);
-      font-weight:700
-    }
-
-    .footer p+p{
-      margin-top:7px
-    }
-
-    /* BACK TO TOP AND REVEAL */
-
-    .back-top{
-      position:fixed;
-      z-index:900;
-      right:20px;
-      bottom:20px;
-      width:42px;
-      height:42px;
-      border:1px solid var(--gold);
-      border-radius:50%;
-      background:#17120f;
-      color:var(--gold);
-      cursor:pointer;
-      opacity:0;
-      visibility:hidden;
-      transform:translateY(10px);
-      transition:.25s
-    }
-
-    .back-top.show{
-      opacity:1;
-      visibility:visible;
-      transform:none
-    }
-
-    .reveal{
-      opacity:0;
-      transform:translateY(28px);
-      transition:
-        opacity .7s var(--ease),
-        transform .7s var(--ease)
-    }
-
-    .reveal.visible{
-      opacity:1;
-      transform:none
-    }
-
-    .delay1{
-      transition-delay:.1s
-    }
-
-    .delay2{
-      transition-delay:.2s
-    }
-
-    /* EXTRA STYLES */
-
-    .price-counter{
-      font-variant-numeric:tabular-nums
-    }
-
-    .price-plus{
-      font-size:.7em;
-      color:var(--gold);
-      margin-left:2px
-    }
-
-    .price-card .project-index{
-      display:block;
-      margin-bottom:8px
-    }
-
-    .hero h1{
-      font-size:clamp(43px,6.8vw,82px);
-      text-transform:uppercase
-    }
-
-    .hero h1 .line2{
-      background:linear-gradient(
-        100deg,
-        var(--red),
-        #ff6570 45%,
-        var(--gold)
-      );
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent
-    }
-
-    .availability{
-      border-color:rgba(227,38,54,.4);
-      color:#ff6874
-    }
-
-    .card:focus-visible,
-    .btn:focus-visible,
-    a:focus-visible,
-    button:focus-visible{
-      outline:2px solid var(--gold);
-      outline-offset:4px
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width:900px){
-      .nav-links{
-        gap:12px
-      }
-
-      .nav-links a{
-        font-size:10px
-      }
-
-      .hero-grid{
-        gap:28px
-      }
-
-      .grid4{
-        grid-template-columns:repeat(2,1fr)
-      }
-    }
-
-    @media(max-width:740px){
-      .menu-btn{
-        display:block
-      }
-
-      .nav-links{
-        position:absolute;
-        top:75px;
-        left:0;
-        right:0;
-        display:flex;
-        flex-direction:column;
-        gap:0;
-        max-height:0;
-        overflow:hidden;
-        background:var(--surface);
-        border-bottom:1px solid var(--line);
-        transition:max-height .35s
-      }
-
-      .nav-links.open{
-        max-height:520px
-      }
-
-      .nav-links a{
-        display:block;
-        text-align:center;
-        padding:12px;
-        border-top:1px solid var(--line);
-        font-size:12px
-      }
-
-      .hero-grid{
-        grid-template-columns:1fr;
-        text-align:center
-      }
-
-      .hero-copy{
-        margin:0 auto 25px
-      }
-
-      .actions,
-      .social-row{
-        justify-content:center
-      }
-
-      .visual{
-        min-height:390px
-      }
-
-      .portrait-frame{
-        width:260px
-      }
-
-      .grid3{
-        grid-template-columns:repeat(2,minmax(0,1fr))
-      }
-
-      .about-grid{
-        grid-template-columns:1fr
-      }
-
-      .hero h1{
-        letter-spacing:-2px
-      }
-    }
-
-    @media(max-width:520px){
-      .section{
-        padding:76px 0
-      }
-
-      .grid2,
-      .grid3,
-      .grid4,
-      .info-grid{
-        grid-template-columns:1fr
-      }
-
-      .section-head{
-        margin-bottom:34px
-      }
-
-      .hero{
-        padding-top:120px
-      }
-
-      .hero h1{
-        font-size:clamp(43px,12vw,60px)
-      }
-
-      .visual{
-        min-height:340px
-      }
-
-      .portrait-frame{
-        width:230px
-      }
-
-      .card{
-        padding:21px
-      }
-
-      .contact-panel{
-        padding:36px 18px
-      }
-
-      .ticker span{
-        padding:0 17px
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce){
-      *,
-      *:before,
-      *:after{
-        scroll-behavior:auto!important;
-        animation-duration:.01ms!important;
-        animation-iteration-count:1!important;
-        transition-duration:.01ms!important
-      }
-
-      .reveal{
-        opacity:1;
-        transform:none
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Aditya Verse | Aditya Kumar Jha — Digital Creator</title>
+
+<meta name="description" content="Welcome to Aditya Verse — the personal portfolio of Aditya Kumar Jha. Explore web design, digital projects, cricket, services and creative work.">
+<meta name="keywords" content="Aditya Kumar Jha, Aditya Verse, Aditya Verse Studio, web designer, portfolio, cricket, website development">
+<meta name="author" content="Aditya Kumar Jha">
+<meta name="robots" content="index,follow">
+
+<link rel="canonical" href="https://aditya-verse.netlify.app/">
+<meta name="theme-color" content="#e32636">
+
+<meta property="og:title" content="Aditya Verse — Your Vision. My Digital Creation.">
+<meta property="og:description" content="Explore the digital universe of Aditya Kumar Jha.">
+<meta property="og:url" content="https://aditya-verse.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aditya-verse.netlify.app/profile.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --surface:#111;
+  --surface2:#191919;
+  --text:#f5f2ed;
+  --muted:#aaa39a;
+  --red:#e32636;
+  --gold:#d6ad62;
+  --line:rgba(255,255,255,.12);
+  --max:1160px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+body.light{
+  --bg:#f5f2ee;
+  --surface:#fff;
+  --surface2:#eee9e3;
+  --text:#171513;
+  --muted:#625d58;
+  --line:rgba(0,0,0,.13);
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button{
+  font:inherit;
+  cursor:pointer;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+::selection{
+  background:var(--red);
+  color:white;
+}
+
+.container{
+  width:min(var(--max),90%);
+  margin:auto;
+}
+
+.section{
+  padding:100px 0;
+}
+
+.accent{
+  color:var(--red);
+}
+
+.gold{
+  color:var(--gold);
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.section-head{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 45px;
+}
+
+.section-head h2{
+  font:800 clamp(32px,5vw,52px)/1.12 Manrope,sans-serif;
+  letter-spacing:-1.5px;
+  margin:12px 0;
+}
+
+.section-head p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+#progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  z-index:2000;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+}
+
+/* Loading screen */
+
+#loader{
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  background:#080808;
+  display:grid;
+  place-items:center;
+  transition:.6s;
+}
+
+#loader.done{
+  opacity:0;
+  visibility:hidden;
+}
+
+.loader-logo{
+  font:800 35px Manrope;
+  letter-spacing:5px;
+  text-align:center;
+}
+
+.loader-logo span{
+  color:var(--red);
+}
+
+.loader-line{
+  height:2px;
+  width:170px;
+  background:#252525;
+  margin:18px auto;
+  overflow:hidden;
+}
+
+.loader-line:after{
+  content:"";
+  display:block;
+  width:40%;
+  height:100%;
+  background:var(--gold);
+  animation:loading 1s infinite;
+}
+
+@keyframes loading{
+  to{transform:translateX(430%)}
+}
+
+/* Background effects */
+
+.ambient{
+  position:fixed;
+  z-index:-1;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  filter:blur(140px);
+  opacity:.1;
+  pointer-events:none;
+}
+
+.ambient.red{
+  background:var(--red);
+  top:10%;
+  left:-250px;
+}
+
+.ambient.gold{
+  background:var(--gold);
+  right:-250px;
+  top:55%;
+}
+
+/* Navigation */
+
+header{
+  position:fixed;
+  z-index:1500;
+  top:0;
+  width:100%;
+  background:rgba(8,8,8,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+body.light header{
+  background:rgba(245,242,238,.9);
+}
+
+.nav{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand{
+  font:800 21px Manrope;
+  letter-spacing:-1px;
+  white-space:nowrap;
+}
+
+.brand span{
+  color:var(--red);
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:19px;
+}
+
+.nav-links a{
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+  transition:.2s;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.icon-btn{
+  width:38px;
+  height:38px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:transparent;
+  color:var(--text);
+}
+
+.menu-btn{
+  display:none;
+}
+
+.studio-nav{
+  color:var(--gold)!important;
+  border:1px solid rgba(214,173,98,.4);
+  padding:8px 12px;
+  border-radius:4px;
+}
+
+/* Buttons */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 20px;
+  border:1px solid var(--red);
+  border-radius:4px;
+  background:var(--red);
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  background:transparent;
+  color:var(--text);
+}
+
+.btn.secondary{
+  background:transparent;
+  border-color:var(--line);
+  color:var(--text);
+}
+
+.btn.secondary:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+.btn.gold-btn{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#17120a;
+}
+
+.btn.gold-btn:hover{
+  background:transparent;
+  color:var(--gold);
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+/* Hero */
+
+.hero{
+  min-height:100svh;
+  padding:145px 0 80px;
+  display:flex;
+  align-items:center;
+  background:radial-gradient(ellipse at 75% 35%,rgba(227,38,54,.12),transparent 45%);
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:55px;
+}
+
+.availability{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 13px;
+  border:1px solid rgba(227,38,54,.4);
+  border-radius:50px;
+  color:#ff6874;
+  font-size:10px;
+  letter-spacing:1.3px;
+  font-weight:800;
+  margin-bottom:25px;
+}
+
+.live-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#65d58b;
+  box-shadow:0 0 10px #65d58b;
+}
+
+.hero h1{
+  font:800 clamp(45px,7vw,83px)/.98 Manrope;
+  letter-spacing:-3px;
+  text-transform:uppercase;
+}
+
+.hero h1 .line2{
+  background:linear-gradient(100deg,var(--red),#ff6570 45%,var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-role{
+  font-size:20px;
+  font-weight:700;
+  color:var(--gold);
+  margin:18px 0 12px;
+  min-height:32px;
+}
+
+.hero-copy{
+  max-width:570px;
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:25px;
+}
+
+.social-row{
+  display:flex;
+  gap:10px;
+  margin-top:25px;
+}
+
+.social-row a{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.social-row a:hover{
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+  transform:translateY(-3px);
+}
+
+.visual{
+  min-height:420px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.portrait-frame{
+  width:min(330px,76vw);
+  aspect-ratio:4/5;
+  padding:10px;
+  border:1px solid rgba(214,173,98,.45);
+  background:linear-gradient(145deg,rgba(227,38,54,.15),rgba(214,173,98,.04));
+  transform:rotate(2deg);
+  position:relative;
+}
+
+.portrait-frame:before{
+  content:"";
+  position:absolute;
+  inset:18px -17px -17px 18px;
+  border:1px solid rgba(227,38,54,.55);
+  z-index:-1;
+}
+
+.portrait-inner{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#241719,#101010);
+}
+
+.portrait-inner img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.initials{
+  font:800 76px Manrope;
+  color:var(--gold);
+}
+
+.visual-caption{
+  position:absolute;
+  bottom:15px;
+  left:0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:12px 15px;
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--gold);
+}
+
+/* Moving ticker */
+
+.ticker{
+  border-block:1px solid rgba(214,173,98,.25);
+  background:#120c0d;
+  overflow:hidden;
+  padding:15px 0;
+}
+
+.ticker-track{
+  display:flex;
+  width:max-content;
+  animation:ticker 32s linear infinite;
+}
+
+.ticker span{
+  padding:0 28px;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+  color:var(--gold);
+}
+
+@keyframes ticker{
+  to{transform:translateX(-50%)}
+}
+
+/* Layout cards */
+
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.grid4{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:8px;
+  transition:transform .3s,border-color .3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(214,173,98,.5);
+}
+
+.card h3{
+  font:700 17px Manrope;
+  margin:8px 0;
+}
+
+.card p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.card-icon{
+  font-size:27px;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+/* About */
+
+.about-intro{
+  padding:32px;
+  background:linear-gradient(145deg,#1b1112,#111);
+  border:1px solid rgba(214,173,98,.28);
+  border-radius:8px;
+}
+
+.monogram{
+  font:800 68px Manrope;
+  color:rgba(214,173,98,.2);
+}
+
+.about-intro h3{
+  font:700 26px Manrope;
+  color:var(--gold);
+}
+
+.about-intro p{
+  color:#bdb4ac;
+  font-size:13px;
+}
+
+.about-copy h3{
+  font:800 24px Manrope;
+  margin-bottom:13px;
+}
+
+.about-copy p{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:13px;
+}
+
+.info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+.info-cell{
+  background:var(--surface2);
+  border:1px solid var(--line);
+  padding:12px;
+  border-radius:5px;
+}
+
+.info-cell small{
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.info-cell b{
+  font-size:12px;
+}
+
+/* Statistics */
+
+.stat{
+  padding:23px 12px;
+  text-align:center;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:7px;
+}
+
+.stat strong{
+  display:block;
+  font:800 clamp(27px,4vw,40px) Manrope;
+  color:var(--gold);
+}
+
+.stat span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.3px;
+  margin-top:5px;
+}
+
+/* Cricket */
+
+.cricket-head{
+  padding:25px;
+  border:1px solid rgba(214,173,98,.28);
+  background:linear-gradient(110deg,#201011,#111);
+  text-align:center;
+  border-radius:8px;
+  margin-bottom:20px;
+}
+
+.cricket-head h3{
+  font:800 23px Manrope;
+  color:var(--gold);
+}
+
+.cricket-head p{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#b7ada5;
+}
+
+.cricket-head .jersey{
+  margin-top:8px;
+  color:var(--gold);
+}
+
+.data-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+
+.data-row:last-child{
+  border:0;
+}
+
+.data-row span{
+  color:var(--muted);
+}
+
+.data-row b{
+  text-align:right;
+}
+
+.note{
+  font-size:10px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:15px;
+}
+
+/* Services */
+
+.service-card{
+  min-height:190px;
+}
+
+.service-card h3{
+  margin:6px 0 8px;
+}
+
+/* Pricing */
+
+.price-card{
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.price-card.featured{
+  border-color:var(--gold);
+}
+
+.price{
+  font:800 32px Manrope;
+  color:var(--gold);
+  margin:10px 0;
+}
+
+.price-card ul{
+  list-style:none;
+  text-align:left;
+  margin:15px 0 20px;
+}
+
+.price-card li{
+  font-size:12px;
+  color:var(--muted);
+  padding:5px 0;
+}
+
+.price-card li:before{
+  content:"✓ ";
+  color:var(--gold);
+  font-weight:900;
+}
+
+.popular{
+  position:absolute;
+  top:14px;
+  right:-29px;
+  transform:rotate(38deg);
+  background:var(--gold);
+  color:#18120a;
+  padding:4px 31px;
+  font-size:9px;
+  font-weight:900;
+}
+
+.price-counter{
+  font-variant-numeric:tabular-nums;
+}
+
+/* Projects */
+
+.project-card{
+  display:flex;
+  flex-direction:column;
+  min-height:280px;
+}
+
+.project-index{
+  font:800 11px Manrope;
+  letter-spacing:2px;
+  color:var(--red);
+}
+
+.project-card h3{
+  margin:14px 0 8px;
+}
+
+.project-card p{
+  flex:1;
+  margin-bottom:20px;
+}
+
+.project-card .btn{
+  align-self:flex-start;
+}
+
+.studio-card{
+  border-color:rgba(214,173,98,.45);
+  background:linear-gradient(145deg,#201112,var(--surface));
+}
+
+.studio-card .card-icon{
+  color:var(--red);
+}
+
+/* Skills */
+
+.skill-list{
+  display:grid;
+  gap:18px;
+}
+
+.skill-top{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-bottom:7px;
+}
+
+.skill-top span:last-child{
+  color:var(--gold);
+}
+
+.skill-track{
+  height:4px;
+  background:var(--surface2);
+  overflow:hidden;
+}
+
+.skill-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transition:width 1.2s;
+}
+
+/* Timeline */
+
+.timeline{
+  position:relative;
+  max-width:780px;
+  margin:auto;
+}
+
+.timeline:before{
+  content:"";
+  position:absolute;
+  left:13px;
+  top:8px;
+  bottom:8px;
+  width:1px;
+  background:rgba(214,173,98,.35);
+}
+
+.timeline-item{
+  position:relative;
+  padding:0 0 28px 48px;
+}
+
+.timeline-item:before{
+  content:"";
+  position:absolute;
+  left:7px;
+  top:7px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--red);
+  border:2px solid var(--bg);
+  box-shadow:0 0 0 1px var(--gold);
+}
+
+.timeline-item h3{
+  font:700 16px Manrope;
+}
+
+.timeline-item p{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.timeline-item small{
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+/* Contact */
+
+.contact-panel{
+  padding:45px 24px;
+  border:1px solid rgba(214,173,98,.32);
+  border-radius:9px;
+  text-align:center;
+  background:radial-gradient(ellipse at center,rgba(227,38,54,.1),transparent 68%),var(--surface);
+}
+
+.contact-panel h2{
+  font:800 clamp(28px,4vw,42px) Manrope;
+  margin:12px 0;
+}
+
+.contact-panel p{
+  max-width:620px;
+  margin:0 auto 22px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.email{
+  display:block;
+  color:var(--gold);
+  font-weight:700;
+  font-size:13px;
+  margin-top:15px;
+}
+
+/* Footer */
+
+.footer{
+  border-top:1px solid var(--line);
+  padding:32px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-brand{
+  font:800 21px Manrope;
+  color:var(--text);
+  margin-bottom:8px;
+}
+
+.footer-brand span{
+  color:var(--red);
+}
+
+.footer a{
+  color:var(--gold);
+  font-weight:700;
+}
+
+.footer p+p{
+  margin-top:7px;
+}
+
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:14px;
+  margin:12px 0;
+}
+
+/* Back to top */
+
+.back-top{
+  position:fixed;
+  z-index:900;
+  right:20px;
+  bottom:20px;
+  width:42px;
+  height:42px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  background:#17120f;
+  color:var(--gold);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:.25s;
+}
+
+.back-top.show{
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+
+/* Animations */
+
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .7s,transform .7s;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+.delay1{transition-delay:.1s}
+.delay2{transition-delay:.2s}
+
+a:focus-visible,
+button:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+/* Responsive */
+
+@media(max-width:1000px){
+  .nav-links{gap:11px}
+  .nav-links a{font-size:10px}
+  .hero-grid{gap:30px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:760px){
+  .menu-btn{display:block}
+
+  .nav-links{
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    max-height:0;
+    overflow:hidden;
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+    transition:max-height .35s;
+  }
+
+  .nav-links.open{
+    max-height:600px;
+  }
+
+  .nav-links a{
+    display:block;
+    text-align:center;
+    padding:13px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+  }
+
+  .hero-grid{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .hero-copy{
+    margin:0 auto 25px;
+  }
+
+  .actions,.social-row{
+    justify-content:center;
+  }
+
+  .visual{
+    min-height:380px;
+  }
+
+  .portrait-frame{
+    width:260px;
+  }
+
+  .grid3{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:520px){
+  .section{padding:75px 0}
+  .hero{padding-top:120px}
+  .hero h1{font-size:clamp(42px,12vw,60px);letter-spacing:-2px}
+  .grid2,.grid3,.grid4,.info-grid{grid-template-columns:1fr}
+  .section-head{margin-bottom:32px}
+  .visual{min-height:330px}
+  .portrait-frame{width:230px}
+  .card{padding:21px}
+  .contact-panel{padding:35px 18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+
+  .reveal{
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- LOADER -->
-  <div id="loader">
-    <div>
-      <div class="loader-mark">ADITYA<span>.</span></div>
-      <div class="loader-line"></div>
-      <p style="font-size:9px;letter-spacing:3px;color:#aaa;text-align:center">
-        A PERSONAL CREATIVE UNIVERSE
+<div id="loader">
+  <div>
+    <div class="loader-logo">ADITYA<span>.</span></div>
+    <div class="loader-line"></div>
+    <p style="font-size:9px;letter-spacing:3px;color:#aaa;text-align:center">
+      A PERSONAL CREATIVE UNIVERSE
+    </p>
+  </div>
+</div>
+
+<div id="progress"></div>
+<div class="ambient red"></div>
+<div class="ambient gold"></div>
+
+<header>
+<nav class="nav container">
+
+  <a class="brand" href="#home">
+    ADITYA VERSE<span>.</span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#cricket">Cricket</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#school">School</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <a class="studio-nav"
+         href="https://aditya-verse-studio.netlify.app/"
+         target="_blank"
+         rel="noopener">
+        Studio ↗
+      </a>
+    </li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+  <div class="reveal">
+
+    <div class="availability">
+      <span class="live-dot"></span>
+      WEB DESIGNER · STUDENT · CRICKETER
+    </div>
+
+    <h1>
+      THE FUTURE<br>
+      <span class="line2">IS BUILT HERE.</span>
+    </h1>
+
+    <div class="hero-role" id="typingText">
+      Student · Web Designer · Cricketer
+    </div>
+
+    <p class="hero-copy">
+      I'm Aditya Kumar Jha — student, web designer and cricketer.
+      Aditya Verse is my digital universe for ideas, projects,
+      learning and creativity.
+    </p>
+
+    <div class="actions">
+      <a class="btn" href="#projects">Explore My Work ↗</a>
+
+      <a class="btn secondary"
+         href="https://aditya-verse-studio.netlify.app/"
+         target="_blank"
+         rel="noopener">
+        Explore My Studio ↗
+      </a>
+    </div>
+
+    <div class="social-row">
+      <a href="https://aditya-verse.netlify.app/" aria-label="Portfolio">AV</a>
+
+      <a href="https://aditya-1829.github.io/Aditya-Cricket-Portfolio/"
+         target="_blank" rel="noopener" aria-label="Cricket portfolio">CR</a>
+
+      <a href="https://aditya-1829.github.io/Aditya-s-Academic/"
+         target="_blank" rel="noopener" aria-label="Academic website">ED</a>
+    </div>
+
+  </div>
+
+  <div class="visual reveal delay1">
+
+    <div class="portrait-frame">
+      <div class="portrait-inner">
+        <img src="profile.jpg"
+             alt="Aditya Kumar Jha"
+             onerror="this.remove();document.getElementById('initials').hidden=false">
+
+        <span class="initials" id="initials" hidden>AJ</span>
+      </div>
+    </div>
+
+    <div class="visual-caption">
+      ADITYA KUMAR JHA / 001
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+<!-- TICKER -->
+
+<div class="ticker">
+<div class="ticker-track">
+  <span>CREATE WITH PURPOSE ✦</span>
+  <span>LEARN EVERY DAY ✦</span>
+  <span>PLAY WITH PASSION ✦</span>
+  <span>BUILD THE FUTURE ✦</span>
+  <span>CREATE WITH PURPOSE ✦</span>
+  <span>LEARN EVERY DAY ✦</span>
+  <span>PLAY WITH PASSION ✦</span>
+  <span>BUILD THE FUTURE ✦</span>
+</div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+<div class="container">
+
+  <div class="section-head reveal">
+    <span class="eyebrow">A LITTLE ABOUT ME</span>
+    <h2>Curious by nature.<br><span class="accent">Driven by ideas.</span></h2>
+    <p>A student who enjoys technology, creativity, cricket and turning ideas into real projects.</p>
+  </div>
+
+  <div class="grid2">
+
+    <div class="about-intro reveal">
+      <div class="monogram">AJ.</div>
+      <h3>Aditya Kumar Jha</h3>
+      <p>Student · Web Designer · Cricketer</p>
+
+      <p style="margin-top:20px;color:#d0c6bb">
+        “Dream big. Work hard. Stay consistent. Keep creating.”
       </p>
+
+      <p style="margin-top:22px;color:#d6ad62;font-size:10px;letter-spacing:2px;font-weight:800">
+        FOUNDER — ADITYA VERSE
+      </p>
+    </div>
+
+    <div class="about-copy reveal delay1">
+      <h3>Hello, welcome to Aditya Verse.</h3>
+
+      <p>
+        I'm Aditya, a student interested in cricket, coding and web designing.
+        I enjoy learning new technologies, experimenting with ideas and building websites.
+      </p>
+
+      <p>
+        Cricket is one of my biggest passions. I also enjoy creating modern
+        websites using HTML, CSS and JavaScript, exploring new tools,
+        video editing and creative experiments.
+      </p>
+
+      <p>
+        Through Aditya Verse, I bring my interests, projects and learning
+        journey together in one place.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-cell">
+          <small>Name</small>
+          <b>Aditya Kumar Jha</b>
+        </div>
+
+        <div class="info-cell">
+          <small>Class</small>
+          <b>Class 9</b>
+        </div>
+
+        <div class="info-cell">
+          <small>Focus</small>
+          <b>Web Design</b>
+        </div>
+
+        <div class="info-cell">
+          <small>Passion</small>
+          <b>Cricket</b>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- STATS -->
+
+<section class="section">
+<div class="container">
+
+  <div class="section-head reveal">
+    <span class="eyebrow">THE NUMBERS</span>
+    <h2>Milestones in <span class="accent">motion.</span></h2>
+    <p>Selected personal and cricket statistics.</p>
+  </div>
+
+  <div class="grid4">
+    <div class="stat reveal">
+      <strong>09</strong>
+      <span>CLASS</span>
+    </div>
+
+    <div class="stat reveal delay1">
+      <strong class="counter" data-target="100">0</strong>
+      <span>MATCHES PLAYED</span>
+    </div>
+
+    <div class="stat reveal delay2">
+      <strong class="counter" data-target="10000">0</strong>
+      <span>RUNS SCORED</span>
+    </div>
+
+    <div class="stat reveal">
+      <strong>350*</strong>
+      <span>HIGHEST SCORE</span>
     </div>
   </div>
 
-  <div id="progress"></div>
-  <div class="ambient a"></div>
-  <div class="ambient b"></div>
+</div>
+</section>
 
-  <!-- NAVIGATION -->
-  <header>
-    <nav class="nav container">
+<!-- CRICKET -->
 
-      <a class="brand" href="#home">
-        ADITYA VERSE<span>.</span>
-      </a>
+<section class="section" id="cricket">
+<div class="container">
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#cricket">Cricket</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#school-showcase">School</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#contact">Contact</a></li>
+  <div class="section-head reveal">
+    <span class="eyebrow">THE GAME I LOVE</span>
+    <h2>Cricket is more than<br><span class="accent">a passion.</span></h2>
+    <p>A snapshot of my player profile and cricket journey.</p>
+  </div>
+
+  <div class="cricket-head reveal">
+    <h3>ADITYA KUMAR JHA</h3>
+    <p>RIGHT-HANDED BATSMAN · TOP ORDER</p>
+    <p class="jersey">JERSEY NUMBER 18</p>
+  </div>
+
+  <div class="grid2">
+
+    <div class="card reveal">
+      <div class="card-icon">🏏</div>
+      <h3>Player Profile</h3>
+
+      <div class="data-row"><span>Role</span><b>Batsman</b></div>
+      <div class="data-row"><span>Batting</span><b>Right Handed</b></div>
+      <div class="data-row"><span>Bowling</span><b>Right-Arm Off Spin</b></div>
+      <div class="data-row"><span>Position</span><b>Top Order</b></div>
+      <div class="data-row"><span>Favourite shots</span><b>Cover Drive & Flick</b></div>
+    </div>
+
+    <div class="card reveal delay1">
+      <div class="card-icon">✦</div>
+      <h3>Career Highlights</h3>
+
+      <div class="data-row"><span>Matches played</span><b>100</b></div>
+      <div class="data-row"><span>Runs scored</span><b>10,000</b></div>
+      <div class="data-row"><span>Highest score</span><b>350*</b></div>
+      <div class="data-row"><span>Best bowling</span><b>2/12</b></div>
+      <div class="data-row"><span>Role model</span><b>Virat Kohli</b></div>
+    </div>
+
+  </div>
+
+  <p class="note">Statistics are displayed as provided for this personal portfolio.</p>
+
+  <div style="text-align:center;margin-top:25px">
+    <a class="btn secondary"
+       href="https://aditya-1829.github.io/Aditya-Cricket-Portfolio/"
+       target="_blank" rel="noopener">
+      Visit Cricket Portfolio ↗
+    </a>
+  </div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+<div class="container">
+
+  <div class="section-head reveal">
+    <span class="eyebrow">WHAT I CAN CREATE</span>
+    <h2>Digital ideas,<br><span class="accent">made real.</span></h2>
+    <p>Website design services for personal projects, businesses and organisations.</p>
+  </div>
+
+  <div class="grid3">
+
+    <article class="card service-card reveal">
+      <div class="card-icon">⌘</div>
+      <h3>Business Websites</h3>
+      <p>Modern websites for shops, local businesses, services and small companies.</p>
+    </article>
+
+    <article class="card service-card reveal delay1">
+      <div class="card-icon">▤</div>
+      <h3>Coaching Websites</h3>
+      <p>Professional websites for tuition centres, coaching institutes and academies.</p>
+    </article>
+
+    <article class="card service-card reveal delay2">
+      <div class="card-icon">◉</div>
+      <h3>Cricket Portfolios</h3>
+      <p>Player profiles with statistics, achievements and career information.</p>
+    </article>
+
+    <article class="card service-card reveal">
+      <div class="card-icon">▣</div>
+      <h3>Mobile-Friendly Websites</h3>
+      <p>Responsive websites designed for phones, tablets and computers.</p>
+    </article>
+
+    <article class="card service-card reveal delay1">
+      <div class="card-icon">✳</div>
+      <h3>Landing Pages</h3>
+      <p>Focused websites for projects, products, events and promotions.</p>
+    </article>
+
+    <article class="card service-card reveal delay2">
+      <div class="card-icon">↗</div>
+      <h3>Website Updates</h3>
+      <p>Text, image, link and layout updates for existing websites.</p>
+    </article>
+
+  </div>
+
+  <div class="contact-panel reveal" style="margin-top:25px;padding:30px">
+    <span class="eyebrow">NEED A WEBSITE?</span>
+    <h2 style="font-size:27px">Visit Aditya Verse Studio.</h2>
+    <p>Explore my professional services, business projects and digital creations.</p>
+
+    <a class="btn gold-btn"
+       href="https://aditya-verse-studio.netlify.app/"
+       target="_blank" rel="noopener">
+      Open Aditya Verse Studio ↗
+    </a>
+  </div>
+
+</div>
+</section>
+
+<!-- PRICING -->
+
+<section class="section" id="pricing">
+<div class="container">
+
+  <div class="section-head reveal">
+    <span class="eyebrow">CLEAR STARTING PRICES</span>
+    <h2>Choose your <span class="accent">starting point.</span></h2>
+    <p>Starting prices for your next digital project. Final pricing depends on requirements and agreed scope.</p>
+  </div>
+
+  <div class="grid4">
+
+    <article class="card price-card reveal">
+      <span class="project-index">01 / PERSONAL</span>
+      <h3>Portfolio Website</h3>
+
+      <div class="price">
+        ₹<span class="price-counter" data-target="1500">0</span>
+      </div>
+
+      <ul>
+        <li>Personal or professional profile</li>
+        <li>Projects and achievements</li>
+        <li>Responsive design</li>
+        <li>Contact links</li>
       </ul>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <a class="btn secondary" href="#contact">Enquire Now</a>
+    </article>
+
+    <article class="card price-card featured reveal delay1">
+      <div class="popular">ONLINE STORE</div>
+      <span class="project-index">02 / COMMERCE</span>
+      <h3>E-commerce Website</h3>
+
+      <div class="price">
+        ₹<span class="price-counter" data-target="15000">0</span>
       </div>
 
-    </nav>
-  </header>
+      <ul>
+        <li>Product showcase</li>
+        <li>Storefront layout</li>
+        <li>Mobile-friendly pages</li>
+        <li>Order / contact flow</li>
+      </ul>
 
-  <main>
+      <a class="btn" href="#contact">Enquire Now</a>
+    </article>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
+    <article class="card price-card reveal delay2">
+      <span class="project-index">03 / SUPPORT</span>
+      <h3>Site Maintenance</h3>
 
-        <div class="reveal">
-
-          <div class="availability">
-            <span class="live-dot"></span>
-            WORLD COMPUTER LITERACY DAY · 02 DEC 2026
-          </div>
-
-          <h1>
-            THE FUTURE<br>
-            <span class="line2">IS BUILT HERE.</span>
-          </h1>
-
-          <div class="hero-role" id="typingText">
-            Student · Web Designer · Cricketer
-          </div>
-
-          <p class="hero-copy">
-            I'm Aditya Kumar Jha — student, web designer and cricketer.
-            Aditya Verse is my digital universe for ideas, projects,
-            learning and creativity.
-          </p>
-
-          <div class="actions">
-            <a class="btn" href="#projects">Explore my work ↗</a>
-            <a class="btn secondary" href="#about">Discover my story</a>
-          </div>
-
-          <div class="social-row">
-            <a href="https://aditya-verse.netlify.app/" aria-label="Aditya Verse">AV</a>
-
-            <a href="https://aditya-1829.github.io/Aditya-Cricket-Portfolio/"
-               target="_blank"
-               rel="noopener"
-               aria-label="Cricket portfolio">CR</a>
-
-            <a href="https://aditya-1829.github.io/Aditya-s-Academic/"
-               target="_blank"
-               rel="noopener"
-               aria-label="Academic website">ED</a>
-          </div>
-
-        </div>
-
-        <div class="visual reveal delay1">
-
-          <div class="portrait-frame">
-            <div class="portrait-inner">
-
-              <img src="profile.jpg"
-                   alt="Aditya Kumar Jha"
-                   onerror="this.remove();document.getElementById('initials').hidden=false">
-
-              <span class="initials" id="initials" hidden>AJ</span>
-
-            </div>
-          </div>
-
-          <div class="visual-caption">
-            ADITYA KUMAR JHA &nbsp; / &nbsp; 001
-          </div>
-
-          <div class="visual-number">
-            PERSONAL PORTFOLIO · EST. ADITYA VERSE
-          </div>
-
-        </div>
-
+      <div class="price">
+        ₹<span class="price-counter" data-target="4500">0</span>
       </div>
-    </section>
 
-    <!-- TICKER -->
-    <div class="ticker">
-      <div class="ticker-track">
-        <span>CREATE WITH PURPOSE ✦</span>
-        <span>LEARN EVERY DAY ✦</span>
-        <span>PLAY WITH PASSION ✦</span>
-        <span>BUILD THE FUTURE ✦</span>
-        <span>CREATE WITH PURPOSE ✦</span>
-        <span>LEARN EVERY DAY ✦</span>
-        <span>PLAY WITH PASSION ✦</span>
-        <span>BUILD THE FUTURE ✦</span>
+      <ul>
+        <li>Website updates</li>
+        <li>Content and link fixes</li>
+        <li>Basic troubleshooting</li>
+        <li>Scope agreed in advance</li>
+      </ul>
+
+      <a class="btn secondary" href="#contact">Enquire Now</a>
+    </article>
+
+    <article class="card price-card reveal">
+      <span class="project-index">04 / APPLICATION</span>
+      <h3>App Development</h3>
+
+      <div class="price">
+        ₹<span class="price-counter" data-target="30000">0</span>+
+      </div>
+
+      <ul>
+        <li>Custom app development</li>
+        <li>Feature-based planning</li>
+        <li>Responsive interface</li>
+        <li>Starting price</li>
+      </ul>
+
+      <a class="btn secondary" href="#contact">Discuss an App</a>
+    </article>
+
+  </div>
+
+  <p class="note">
+    Site Maintenance ₹4,500 — billing period and scope to be agreed.
+    App Development starts from ₹30,000.
+  </p>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="section" id="skills">
+<div class="container">
+
+  <div class="section-head reveal">
+    <span class="eyebrow">TOOLS & INTERESTS</span>
+    <h2>Always learning.<br><span class="accent">Always building.</span></h2>
+    <p>Areas I enjoy exploring and improving.</p>
+  </div>
+
+  <div class="grid2">
+
+    <div class="card reveal">
+      <h3>Areas I explore</h3>
+
+      <div class="skill-list">
+
+        <div>
+          <div class="skill-top"><b>HTML & CSS</b><span>Learning</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+        </div>
+
+        <div>
+          <div class="skill-top"><b>JavaScript</b><span>Learning</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="65%"></div></div>
+        </div>
+
+        <div>
+          <div class="skill-top"><b>Web Design</b><span>Practising</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="82%"></div></div>
+        </div>
+
+        <div>
+          <div class="skill-top"><b>Video Editing</b><span>Exploring</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="55%"></div></div>
+        </div>
+
       </div>
     </div>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">A LITTLE ABOUT ME</span>
-
-          <h2>
-            Curious by nature.<br>
-            <span class="accent">Driven by ideas.</span>
-          </h2>
-
-          <p>
-            A student who enjoys technology, creativity, cricket
-            and turning ideas into real projects.
-          </p>
-        </div>
-
-        <div class="grid2 about-grid">
-
-          <div class="about-intro reveal">
-            <div class="monogram">AJ.</div>
-
-            <h3>Aditya Kumar Jha</h3>
-
-            <p>Student · Web Designer · Cricketer</p>
-
-            <p style="margin-top:20px;color:#d0c6bb">
-              “Dream big. Work hard. Stay consistent. Keep creating.”
-            </p>
-
-            <p style="margin-top:22px;color:#d6ad62;font-size:10px;letter-spacing:2px;font-weight:800">
-              FOUNDER — ADITYA VERSE
-            </p>
-          </div>
-
-          <div class="about-copy reveal delay1">
-
-            <h3>Hello, welcome to Aditya Verse.</h3>
-
-            <p>
-              I'm Aditya, a student interested in cricket, coding
-              and web designing. I enjoy learning new technologies,
-              experimenting with ideas and building websites.
-            </p>
-
-            <p>
-              Cricket is one of my biggest passions. I also enjoy
-              creating modern websites using HTML, CSS and JavaScript,
-              exploring new tools, video editing and creative experiments.
-            </p>
-
-            <p>
-              Through Aditya Verse, I bring my interests, projects
-              and learning journey together in one place.
-            </p>
-
-            <div class="info-grid">
-
-              <div class="info-cell">
-                <small>Name</small>
-                <b>Aditya Kumar Jha</b>
-              </div>
-
-              <div class="info-cell">
-                <small>Current class</small>
-                <b>Class 9</b>
-              </div>
-
-              <div class="info-cell">
-                <small>Focus</small>
-                <b>Web Design</b>
-              </div>
-
-              <div class="info-cell">
-                <small>Passion</small>
-                <b>Cricket</b>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="section stats-band">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">THE NUMBERS</span>
-
-          <h2>
-            Milestones in <span class="accent">motion.</span>
-          </h2>
-
-          <p>
-            Selected personal and cricket statistics shared for this portfolio.
-          </p>
-        </div>
-
-        <div class="grid4">
-
-          <div class="stat reveal">
-            <strong>09</strong>
-            <span>CLASS</span>
-          </div>
-
-          <div class="stat reveal delay1">
-            <strong class="counter" data-target="100">0</strong>
-            <span>MATCHES PLAYED</span>
-          </div>
-
-          <div class="stat reveal delay2">
-            <strong class="counter" data-target="10000">0</strong>
-            <span>RUNS SCORED</span>
-          </div>
-
-          <div class="stat reveal">
-            <strong>350*</strong>
-            <span>HIGHEST SCORE</span>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CRICKET -->
-    <section class="section" id="cricket">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">THE GAME I LOVE</span>
-
-          <h2>
-            Cricket is more than<br>
-            <span class="accent">a passion.</span>
-          </h2>
-
-          <p>
-            A snapshot of my player profile, approach and cricket milestones.
-          </p>
-        </div>
-
-        <div class="cricket-head reveal">
-          <h3>ADITYA KUMAR JHA</h3>
-          <p>RIGHT-HANDED BATSMAN · TOP ORDER</p>
-          <p class="jersey">JERSEY NUMBER 18</p>
-        </div>
-
-        <div class="grid2">
-
-          <div class="card reveal">
-            <div class="card-icon">🏏</div>
-            <h3>Player Profile</h3>
-
-            <div class="data-row">
-              <span>Role</span>
-              <b>Batsman</b>
-            </div>
-
-            <div class="data-row">
-              <span>Batting</span>
-              <b>Right Handed</b>
-            </div>
-
-            <div class="data-row">
-              <span>Bowling</span>
-              <b>Right-Arm Off Spin</b>
-            </div>
-
-            <div class="data-row">
-              <span>Position</span>
-              <b>Top Order</b>
-            </div>
-
-            <div class="data-row">
-              <span>Favourite shots</span>
-              <b>Cover Drive & Flick</b>
-            </div>
-          </div>
-
-          <div class="card reveal delay1">
-            <div class="card-icon">✦</div>
-            <h3>Career Highlights</h3>
-
-            <div class="data-row">
-              <span>Matches played</span>
-              <b>100</b>
-            </div>
-
-            <div class="data-row">
-              <span>Runs scored</span>
-              <b>10,000</b>
-            </div>
-
-            <div class="data-row">
-              <span>Highest score</span>
-              <b>350*</b>
-            </div>
-
-            <div class="data-row">
-              <span>Best bowling</span>
-              <b>2/12</b>
-            </div>
-
-            <div class="data-row">
-              <span>Role model</span>
-              <b>Virat Kohli</b>
-            </div>
-          </div>
-
-        </div>
-
-        <p class="note">
-          Statistics are displayed as provided for this personal portfolio.
-        </p>
-
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section" id="services">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">WHAT I CAN CREATE</span>
-
-          <h2>
-            Digital ideas,<br>
-            <span class="accent">made real.</span>
-          </h2>
-
-          <p>
-            Affordable website design services for personal projects,
-            small businesses and organisations.
-          </p>
-        </div>
-
-        <div class="grid3">
-
-          <article class="card service-card reveal">
-            <div class="card-icon">⌘</div>
-            <h3>Business Websites</h3>
-            <p>
-              Modern websites for shops, local businesses,
-              services and small companies.
-            </p>
-          </article>
-
-          <article class="card service-card reveal delay1">
-            <div class="card-icon">▤</div>
-            <h3>Coaching Websites</h3>
-            <p>
-              Professional websites for tuition centres,
-              coaching institutes and academies.
-            </p>
-          </article>
-
-          <article class="card service-card reveal delay2">
-            <div class="card-icon">◉</div>
-            <h3>Cricket Portfolios</h3>
-            <p>
-              Player profiles with statistics, achievements
-              and career information.
-            </p>
-          </article>
-
-          <article class="card service-card reveal">
-            <div class="card-icon">▣</div>
-            <h3>Mobile-Friendly Websites</h3>
-            <p>
-              Responsive websites designed for phones,
-              tablets and computers.
-            </p>
-          </article>
-
-          <article class="card service-card reveal delay1">
-            <div class="card-icon">✳</div>
-            <h3>Landing Pages</h3>
-            <p>
-              Focused one-page websites for projects,
-              products, events and promotions.
-            </p>
-          </article>
-
-          <article class="card service-card reveal delay2">
-            <div class="card-icon">↗</div>
-            <h3>Website Updates</h3>
-            <p>
-              Basic text, image, link and layout updates
-              for existing websites.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SCHOOL SHOWCASE -->
-    <section class="section" id="school-showcase">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">
-            A SPECIAL MILESTONE · 02 DECEMBER 2026
-          </span>
-
-          <h2>
-            Introduced at school.<br>
-            <span class="accent">Built for what's next.</span>
-          </h2>
-
-          <p>
-            On World Computer Literacy Day, Aditya Verse was introduced
-            at school — a step in sharing digital creativity, web design
-            and the power of learning by building.
-          </p>
-        </div>
-
-        <div class="grid3">
-
-          <article class="card reveal">
-            <div class="card-icon">⌘</div>
-            <h3>Learn</h3>
-            <p>
-              Explore web design, coding and useful digital skills.
-            </p>
-          </article>
-
-          <article class="card reveal delay1">
-            <div class="card-icon">✦</div>
-            <h3>Create</h3>
-            <p>
-              Turn ideas into websites, tools and creative projects.
-            </p>
-          </article>
-
-          <article class="card reveal delay2">
-            <div class="card-icon">↗</div>
-            <h3>Share</h3>
-            <p>
-              Show what you build and inspire others to try creating.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section class="section" id="pricing">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">CLEAR STARTING PRICES</span>
-
-          <h2>
-            Choose your <span class="accent">starting point.</span>
-          </h2>
-
-          <p>
-            Transparent starting prices for your next digital project.
-            Final pricing depends on requirements and agreed scope.
-          </p>
-        </div>
-
-        <div class="grid4">
-
-          <article class="card price-card reveal">
-            <span class="project-index">01 / PERSONAL</span>
-
-            <h3>Portfolio Website</h3>
-
-            <div class="price">
-              ₹<span class="price-counter" data-target="1500">0</span>
-            </div>
-
-            <ul>
-              <li>Personal or professional profile</li>
-              <li>Projects and achievements</li>
-              <li>Responsive design</li>
-              <li>Contact links</li>
-            </ul>
-
-            <a class="btn secondary" href="#contact">Enquire Now</a>
-          </article>
-
-          <article class="card price-card featured reveal delay1">
-            <div class="popular">ONLINE STORE</div>
-
-            <span class="project-index">02 / COMMERCE</span>
-
-            <h3>E-commerce Website</h3>
-
-            <div class="price">
-              ₹<span class="price-counter" data-target="15000">0</span>
-            </div>
-
-            <ul>
-              <li>Product showcase</li>
-              <li>Storefront layout</li>
-              <li>Mobile-friendly pages</li>
-              <li>Order / contact flow</li>
-            </ul>
-
-            <a class="btn" href="#contact">Enquire Now</a>
-          </article>
-
-          <article class="card price-card reveal delay2">
-            <span class="project-index">03 / SUPPORT</span>
-
-            <h3>Site Maintenance</h3>
-
-            <div class="price">
-              ₹<span class="price-counter" data-target="4500">0</span>
-            </div>
-
-            <ul>
-              <li>Website updates</li>
-              <li>Content and link fixes</li>
-              <li>Basic troubleshooting</li>
-              <li>Maintenance scope agreed</li>
-            </ul>
-
-            <a class="btn secondary" href="#contact">Enquire Now</a>
-          </article>
-
-          <article class="card price-card reveal">
-            <span class="project-index">04 / APPLICATION</span>
-
-            <h3>App Development</h3>
-
-            <div class="price">
-              ₹<span class="price-counter" data-target="30000">0</span>
-              <span class="price-plus">+</span>
-            </div>
-
-            <ul>
-              <li>Custom app development</li>
-              <li>Feature-based planning</li>
-              <li>Responsive interface</li>
-              <li>Starting price</li>
-            </ul>
-
-            <a class="btn secondary" href="#contact">Discuss an App</a>
-          </article>
-
-        </div>
-
-        <p class="note">
-          Site Maintenance ₹4,500 — billing period and exact scope
-          to be agreed before work begins. App Development starts
-          from ₹30,000.
-        </p>
-
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">TOOLS & INTERESTS</span>
-
-          <h2>
-            Always learning.<br>
-            <span class="accent">Always building.</span>
-          </h2>
-
-          <p>
-            Areas I enjoy exploring and improving.
-            Progress is a journey, not a finish line.
-          </p>
-        </div>
-
-        <div class="grid2">
-
-          <div class="card reveal">
-            <h3>Areas I explore</h3>
-
-            <div class="skill-list">
-
-              <div>
-                <div class="skill-top">
-                  <b>HTML & CSS</b>
-                  <span>Learning</span>
-                </div>
-                <div class="skill-track">
-                  <div class="skill-fill" data-width="88%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="skill-top">
-                  <b>JavaScript</b>
-                  <span>Learning</span>
-                </div>
-                <div class="skill-track">
-                  <div class="skill-fill" data-width="65%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="skill-top">
-                  <b>Web Design</b>
-                  <span>Practising</span>
-                </div>
-                <div class="skill-track">
-                  <div class="skill-fill" data-width="82%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="skill-top">
-                  <b>Video Editing</b>
-                  <span>Exploring</span>
-                </div>
-                <div class="skill-track">
-                  <div class="skill-fill" data-width="55%"></div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <div class="grid2" style="gap:12px">
-
-            <div class="card reveal">
-              <div class="card-icon">🏏</div>
-              <h3>Cricket</h3>
-              <p>Batting, bowling, fielding and match experience.</p>
-            </div>
-
-            <div class="card reveal delay1">
-              <div class="card-icon">⌘</div>
-              <h3>Coding</h3>
-              <p>Building websites and experimenting with code.</p>
-            </div>
-
-            <div class="card reveal">
-              <div class="card-icon">✦</div>
-              <h3>Creative work</h3>
-              <p>Design, editing and visual experiments.</p>
-            </div>
-
-            <div class="card reveal delay1">
-              <div class="card-icon">↗</div>
-              <h3>Learning</h3>
-              <p>Exploring new ideas, tools and technologies.</p>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">SELECTED WORK</span>
-
-          <h2>
-            A few things <span class="accent">I've built.</span>
-          </h2>
-
-          <p>
-            Explore my existing websites and personal projects.
-          </p>
-        </div>
-
-        <div class="grid3">
-
-          <article class="card project-card reveal">
-            <span class="project-index">PROJECT / 01</span>
-
-            <div class="card-icon">🏏</div>
-
-            <h3>Aditya Cricket Portfolio</h3>
-
-            <p>
-              My cricket profile with player information, statistics,
-              achievements and playing details.
-            </p>
-
-            <a class="btn secondary"
-               href="https://aditya-1829.github.io/Aditya-Cricket-Portfolio/"
-               target="_blank"
-               rel="noopener">
-              Visit project ↗
-            </a>
-          </article>
-
-          <article class="card project-card reveal delay1">
-            <span class="project-index">PROJECT / 02</span>
-
-            <div class="card-icon">▤</div>
-
-            <h3>Nisha Success Coaching</h3>
-
-            <p>
-              A coaching institute website designed to present courses,
-              information and contact details.
-            </p>
-
-            <a class="btn secondary"
-               href="https://aditya-1829.github.io/NSC-COACHING-/"
-               target="_blank"
-               rel="noopener">
-              Visit project ↗
-            </a>
-          </article>
-
-          <article class="card project-card reveal delay2">
-            <span class="project-index">PROJECT / 03</span>
-
-            <div class="card-icon">▣</div>
-
-            <h3>Aditya's Academic</h3>
-
-            <p>
-              An academic website for student-related information
-              and educational projects.
-            </p>
-
-            <a class="btn secondary"
-               href="https://aditya-1829.github.io/Aditya-s-Academic/"
-               target="_blank"
-               rel="noopener">
-              Visit project ↗
-            </a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- JOURNEY -->
-    <section class="section" id="journey">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">THE ROAD AHEAD</span>
-
-          <h2>
-            My journey, <span class="accent">still unfolding.</span>
-          </h2>
-
-          <p>
-            My interests shape what I practise today and what
-            I hope to create tomorrow.
-          </p>
-        </div>
-
-        <div class="timeline">
-
-          <div class="timeline-item reveal">
-            <small>CHAPTER 01</small>
-            <h3>Student life</h3>
-            <p>
-              Learning, studying and building a strong foundation
-              through school.
-            </p>
-          </div>
-
-          <div class="timeline-item reveal">
-            <small>CHAPTER 02</small>
-            <h3>Cricket journey</h3>
-            <p>
-              Practising as a top-order batter and continuing
-              to develop as a player.
-            </p>
-          </div>
-
-          <div class="timeline-item reveal">
-            <small>CHAPTER 03</small>
-            <h3>Web design & projects</h3>
-            <p>
-              Learning HTML, CSS and JavaScript while creating
-              websites and digital projects.
-            </p>
-          </div>
-
-          <div class="timeline-item reveal">
-            <small>WHAT'S NEXT</small>
-            <h3>Keep improving</h3>
-            <p>
-              Grow my skills, build useful products and keep
-              working towards my goals.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section" id="process">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">WORKING TOGETHER</span>
-
-          <h2>
-            From idea to <span class="accent">website.</span>
-          </h2>
-
-          <p>
-            A simple process for discussing and creating
-            a website project.
-          </p>
-        </div>
-
-        <div class="grid4">
-
-          <div class="card process-step reveal">
-            <div class="step-no">01</div>
-            <h3>Tell me</h3>
-            <p>Share the type of website and your requirements.</p>
-          </div>
-
-          <div class="card process-step reveal delay1">
-            <div class="step-no">02</div>
-            <h3>Plan</h3>
-            <p>Discuss the layout, content and project scope.</p>
-          </div>
-
-          <div class="card process-step reveal delay2">
-            <div class="step-no">03</div>
-            <h3>Build</h3>
-            <p>Develop the agreed website and review the result.</p>
-          </div>
-
-          <div class="card process-step reveal">
-            <div class="step-no">04</div>
-            <h3>Publish</h3>
-            <p>Prepare the completed website for publishing and handover.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- GOALS -->
-    <section class="section" id="goals">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">FUTURE FOCUS</span>
-
-          <h2>
-            Big goals. <span class="accent">Daily progress.</span>
-          </h2>
-
-          <p>Some things I want to keep working towards.</p>
-        </div>
-
-        <div class="card goal-row reveal">
-          <div class="card-icon">🏏</div>
-          <div>
-            <h3>Improve in cricket</h3>
-            <p>
-              Keep practising and become a better all-round
-              contributor to the team.
-            </p>
-          </div>
-        </div>
-
-        <div class="card goal-row reveal">
-          <div class="card-icon">⌘</div>
-          <div>
-            <h3>Grow as a web developer</h3>
-            <p>
-              Learn more technologies and create better
-              digital experiences.
-            </p>
-          </div>
-        </div>
-
-        <div class="card goal-row reveal">
-          <div class="card-icon">✦</div>
-          <div>
-            <h3>Build meaningful projects</h3>
-            <p>
-              Turn creative ideas into useful websites
-              and applications.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- COMMAND CENTER -->
-    <section class="section" id="command-center">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">AV COMMAND CENTER</span>
-
-          <h2>
-            Explore the <span class="accent">universe.</span>
-          </h2>
-
-          <p>
-            Choose a destination and jump directly into
-            a part of my digital world.
-          </p>
-        </div>
-
-        <div class="grid4">
-
-          <a class="card reveal" href="#projects">
-            <div class="card-icon">⌘</div>
-            <h3>Project Lab</h3>
-            <p>Explore websites and things I've built.</p>
-          </a>
-
-          <a class="card reveal delay1" href="#cricket">
-            <div class="card-icon">🏏</div>
-            <h3>Cricket Hub</h3>
-            <p>Player profile, stats and cricket journey.</p>
-          </a>
-
-          <a class="card reveal delay2" href="#services">
-            <div class="card-icon">✦</div>
-            <h3>Design Studio</h3>
-            <p>Website services and digital creation.</p>
-          </a>
-
-          <a class="card reveal" href="#school-showcase">
-            <div class="card-icon">▣</div>
-            <h3>School Showcase</h3>
-            <p>World Computer Literacy Day milestone.</p>
-          </a>
-
-        </div>
-
-        <div class="contact-panel reveal"
-             style="margin-top:22px;padding:28px">
-
-          <span class="eyebrow">HIDDEN FEATURE</span>
-
-          <h2 style="font-size:25px">
-            Unlock the AV secret.
-          </h2>
-
-          <p>
-            Tap the ADITYA VERSE logo five times
-            to reveal a tiny surprise.
-          </p>
-
-          <p id="secretMessage"
-             hidden
-             style="color:var(--gold);font-weight:800">
-            YOU FOUND THE AV SECRET ZONE · KEEP LEARNING, KEEP BUILDING.
-          </p>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="container">
-
-        <div class="section-head reveal">
-          <span class="eyebrow">START A CONVERSATION</span>
-
-          <h2>
-            Have an idea? <span class="accent">Let's talk.</span>
-          </h2>
-
-          <p>
-            For website enquiries, project discussions
-            and collaboration ideas.
-          </p>
-        </div>
-
-        <div class="contact-panel reveal">
-
-          <span class="eyebrow">ADITYA VERSE / CONTACT</span>
-
-          <h2>Let's create something useful.</h2>
-
-          <p>
-            Share a little about your website idea,
-            the type of project you have in mind
-            and what you want it to achieve.
-          </p>
-
-          <a class="btn"
-             href="mailto:adityakumarjha.1829@gmail.com?subject=Website%20Requirement&body=Hello%20Aditya,%0A%0AI%20would%20like%20to%20discuss%20a%20website%20project.%0A%0AWebsite%20type:%0ARequirements:%0A">
-            Email Aditya ↗
-          </a>
-
-          <span class="email">
-            adityakumarjha.1829@gmail.com
-          </span>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-
-      <div class="footer-brand">
-        ADITYA VERSE<span>.</span>
+    <div class="grid2" style="gap:12px">
+
+      <div class="card reveal">
+        <div class="card-icon">🏏</div>
+        <h3>Cricket</h3>
+        <p>Batting, bowling, fielding and match experience.</p>
       </div>
 
-      <p>
-        © <span id="year"></span>
-        <b style="color:var(--gold)">Aditya Kumar Jha</b>
-        · Your Vision. My Digital Creation.
-      </p>
+      <div class="card reveal delay1">
+        <div class="card-icon">⌘</div>
+        <h3>Coding</h3>
+        <p>Building websites and experimenting with code.</p>
+      </div>
 
-      <p>
-        <a href="https://aditya-1829.github.io/Aditya-Cricket-Portfolio/"
-           target="_blank"
-           rel="noopener">
-          Cricket Portfolio
-        </a>
+      <div class="card reveal">
+        <div class="card-icon">✦</div>
+        <h3>Creative Work</h3>
+        <p>Design, editing and visual experiments.</p>
+      </div>
 
-        &nbsp;·&nbsp;
-
-        <a href="https://aditya-1829.github.io/Aditya-s-Academic/"
-           target="_blank"
-           rel="noopener">
-          Academic Website
-        </a>
-      </p>
-
-      <p>
-        Made By Aditya Kumar Jha · Helper / Instructor:
-        Lalita Ma'am (My Computer Teacher)
-      </p>
+      <div class="card reveal delay1">
+        <div class="card-icon">↗</div>
+        <h3>Learning</h3>
+        <p>Exploring new ideas, tools and technologies.</p>
+      </div>
 
     </div>
-  </footer>
+  </div>
 
-  <button class="back-top" id="backTop" aria-label="Back to top">
-    ↑
-  </button>
+</div>
+</section>
 
-  <!-- JAVASCRIPT -->
-  <script>
+<!-- PROJECTS -->
 
-    // PAGE LOADER
-    window.addEventListener('load',()=>{
-      setTimeout(()=>{
-        document.getElementById('loader').classList.add('done')
-      },450)
-    });
+<section class="section" id="projects">
+<div class="container">
 
-    setTimeout(()=>{
-      document.getElementById('loader').classList.add('done')
-    },2500);
+  <div class="section-head reveal">
+    <span class="eyebrow">SELECTED WORK</span>
+    <h2>A few things <span class="accent">I've built.</span></h2>
+    <p>Explore my existing websites and personal projects.</p>
+  </div>
+
+  <div class="grid3">
+
+    <article class="card project-card reveal">
+      <span class="project-index">PROJECT / 01</span>
+      <div class="card-icon">🏏</div>
+      <h3>Aditya Cricket Portfolio</h3>
+      <p>My cricket profile with player information, statistics, achievements and playing details.</p>
+
+      <a class="btn secondary"
+         href="https://aditya-1829.github.io/Aditya-Cricket-Portfolio/"
+         target="_blank" rel="noopener">
+        Visit Project ↗
+      </a>
+    </article>
+
+    <article class="card project-card reveal delay1">
+      <span class="project-index">PROJECT / 02</span>
+      <div class="card-icon">▤</div>
+      <h3>Nisha Success Coaching</h3>
+      <p>A coaching institute website designed to present courses, information and contact details.</p>
+
+      <a class="btn secondary"
+         href="https://aditya-1829.github.io/NSC-COACHING-/"
+         target="_blank" rel="noopener">
+        Visit Project ↗
+      </a>
+    </article>
+
+    <article class="card project-card reveal delay2">
+      <span class="project-index">PROJECT / 03</span>
+      <div class="card-icon">▣</div>
+      <h3>Aditya's Academic</h3>
+      <p>An academic website for student-related information and educational projects.</p>
+
+      <a class="btn secondary"
+         href="https://aditya-1829.github.io/Aditya-s-Academic/"
+         target="_blank" rel="noopener">
+        Visit Project ↗
+      </a>
+    </article>
+
+    <!-- ADITYA VERSE STUDIO CONNECTION -->
+
+    <article class="card project-card studio-card reveal">
+      <span class="project-index">PROJECT / 04 · MY BUSINESS</span>
+      <div class="card-icon">✦</div>
+      <h3>Aditya Verse Studio</h3>
+      <p>
+        My professional digital studio for website development,
+        business solutions and creative web projects.
+      </p>
+
+      <a class="btn gold-btn"
+         href="https://aditya-verse-studio.netlify.app/"
+         target="_blank" rel="noopener">
+        Explore Studio ↗
+      </a>
+    </article>
+
+  </div>
+
+</div>
+</section>
+
+<!-- SCHOOL SHOWCASE -->
+
+<section class="section" id="school">
+<div class="container">
+
+  <div class="section-head reveal">
+    <span class="eyebrow">A SPECIAL MILESTONE</span>
+    <h2>Introduced at school.<br><span class="accent">Built for what's next.</span></h2>
+    <p>
+      Aditya Verse was introduced at school on World Computer Literacy Day —
+      a step in sharing digital creativity, web design and the power of learning by building.
+    </p>
+  </div>
+
+  <div class="grid3">
+
+    <article class="card reveal">
+      <div class="card-icon">⌘</div>
+      <h3>Learn</h3>
+      <p>Explore web design, coding and useful digital skills.</p>
+    </article>
+
+    <article class="card reveal delay1">
+      <div class="card-icon">✦</div>
+      <h3>Create</h3>
+      <p>Turn ideas into websites, tools and creative projects.</p>
+    </article>
+
+    <article class="card reveal delay2">
+      <div class="card-icon">↗</div>
+      <h3>Share</h3>
+      <p>Show what you build and inspire others to try creating.</p>
+    </article>
+
+  </div>
+
+</div>
+</section>
+
+<!-- JOURNEY -->
+
+<section class="section" id="journey">
+<div class="container">
+
+  <div class="section-head reveal">
+    <span class="eyebrow">THE ROAD AHEAD</span>
+    <h2>My journey, <span class="accent">still unfolding.</span></h2>
+    <p>My interests shape what I practise today and what I hope to create tomorrow.</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <small>CHAPTER 01</small>
+      <h3>Student Life</h3>
+      <p>Learning, studying and building a strong foundation through school.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <small>CHAPTER 02</small>
+      <h3>Cricket Journey</h3>
+      <p>Practising as a top-order batter and continuing to develop as a player.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <small>CHAPTER 03</small>
+      <h3>Web Design & Projects</h3>
+      <p>Learning HTML, CSS and JavaScript while creating websites and digital projects.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <small>WHAT'S NEXT</small>
+      <h3>Keep Improving</h3>
+      <p>Grow my skills, build useful products and keep working towards my goals.</p>
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+<div class="container">
+
+  <div class="section-head reveal">
+    <span class="eyebrow">START A CONVERSATION</span>
+    <h2>Have an idea? <span class="accent">Let's talk.</span></h2>
+    <p>For website enquiries, project discussions and collaboration ideas.</p>
+  </div>
+
+  <div class="contact-panel reveal">
+
+    <span class="eyebrow">ADITYA VERSE / CONTACT</span>
+
+    <h2>Let's create something useful.</h2>
+
+    <p>
+      Share a little about your website idea, the type of project
+      you have in mind and what you want it to achieve.
+    </p>
+
+    <div class="actions" style="justify-content:center">
+
+      <a class="btn"
+         href="mailto:adityakumarjha.1829@gmail.com?subject=Website%20Requirement&body=Hello%20Aditya,%0A%0AI%20would%20like%20to%20discuss%20a%20website%20project.%0A%0AWebsite%20type:%0ARequirements:%0A">
+        Email Aditya ↗
+      </a>
+
+      <a class="btn secondary"
+         href="https://aditya-verse-studio.netlify.app/"
+         target="_blank" rel="noopener">
+        Visit Studio ↗
+      </a>
+
+    </div>
+
+    <span class="email">adityakumarjha.1829@gmail.com</span>
+
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+<div class="container">
+
+  <div class="footer-brand">
+    ADITYA VERSE<span>.</span>
+  </div>
+
+  <p>
+    © <span id="year"></span>
+    <b style="color:var(--gold)">Aditya Kumar Jha</b>
+    · Your Vision. My Digital Creation.
+  </p>
+
+  <div class="footer-links">
+
+    <a href="https://aditya-verse.netlify.app/">
+      Personal Portfolio
+    </a>
+
+    <a href="https://aditya-verse-studio.netlify.app/"
+       target="_blank" rel="noopener">
+      Aditya Verse Studio ↗
+    </a>
+
+    <a href="https://aditya-1829.github.io/Aditya-Cricket-Portfolio/"
+       target="_blank" rel="noopener">
+      Cricket Portfolio
+    </a>
+
+    <a href="https://aditya-1829.github.io/Aditya-s-Academic/"
+       target="_blank" rel="noopener">
+      Academic Website
+    </a>
+
+  </div>
+
+  <p>Made By Aditya Kumar Jha</p>
+  <p>Helper / Instructor: Lalita Ma'am (My Computer Teacher)</p>
+
+</div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+
+// LOADER
+
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    document.getElementById("loader").classList.add("done");
+  },450);
+});
+
+setTimeout(()=>{
+  document.getElementById("loader").classList.add("done");
+},2500);
 
 
-    // MOBILE MENU
-    const menuBtn=document.getElementById('menuBtn');
-    const navLinks=document.getElementById('navLinks');
+// MOBILE MENU
 
-    menuBtn.addEventListener('click',()=>{
-      navLinks.classList.toggle('open');
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
 
-      menuBtn.textContent=
-        navLinks.classList.contains('open')?'×':'☰';
-    });
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
 
-    document.querySelectorAll('.nav-links a').forEach(link=>{
-      link.addEventListener('click',()=>{
-        navLinks.classList.remove('open');
-        menuBtn.textContent='☰';
-      });
-    });
+  menuBtn.textContent=
+    navLinks.classList.contains("open")?"×":"☰";
+});
 
-
-    // LIGHT / DARK THEME
-    document.getElementById('themeBtn').addEventListener('click',()=>{
-      document.body.classList.toggle('light');
-    });
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+    menuBtn.textContent="☰";
+  });
+});
 
 
-    // READING PROGRESS AND BACK TO TOP
-    const progress=document.getElementById('progress');
-    const backTop=document.getElementById('backTop');
+// LIGHT / DARK MODE
 
-    function updateScroll(){
-      const max=document.documentElement.scrollHeight-innerHeight;
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  document.body.classList.toggle("light");
+});
 
-      progress.style.width=
-        (max>0?scrollY/max*100:0)+'%';
 
-      backTop.classList.toggle('show',scrollY>450);
+// SCROLL PROGRESS
+
+const progress=document.getElementById("progress");
+const backTop=document.getElementById("backTop");
+
+function updateScroll(){
+
+  const max=
+    document.documentElement.scrollHeight-innerHeight;
+
+  const percent=max>0?(scrollY/max)*100:0;
+
+  progress.style.width=percent+"%";
+
+  backTop.classList.toggle("show",scrollY>450);
+}
+
+addEventListener("scroll",updateScroll,{passive:true});
+
+updateScroll();
+
+backTop.addEventListener("click",()=>{
+  scrollTo({top:0,behavior:"smooth"});
+});
+
+
+// REVEAL ANIMATION
+
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
     }
+  });
+},{threshold:.12});
 
-    addEventListener('scroll',updateScroll,{passive:true});
-
-    updateScroll();
-
-    backTop.addEventListener('click',()=>{
-      scrollTo({top:0,behavior:'smooth'});
-    });
+document.querySelectorAll(".reveal").forEach(el=>{
+  revealObserver.observe(el);
+});
 
 
-    // REVEAL SECTIONS ON SCROLL
-    const revealObserver=new IntersectionObserver(
-      entries=>entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      }),
-      {threshold:.12}
-    );
+// COUNT-UP ANIMATION
 
-    document.querySelectorAll('.reveal').forEach(el=>{
-      revealObserver.observe(el);
-    });
+function animateCounter(el,target,duration=1800){
 
+  const start=performance.now();
 
-    // ANIMATED COUNTERS
-    function animateCounter(el,target,duration=1800){
+  function frame(now){
 
-      const start=performance.now();
+    const progress=Math.min((now-start)/duration,1);
 
-      function frame(now){
+    const ease=1-Math.pow(1-progress,4);
 
-        const p=Math.min((now-start)/duration,1);
-        const ease=1-Math.pow(1-p,4);
+    const value=Math.floor(target*ease);
 
-        el.textContent=
-          Math.floor(target*ease).toLocaleString('en-IN');
+    el.textContent=value.toLocaleString("en-IN");
 
-        if(p<1){
-          requestAnimationFrame(frame);
-        }else{
-          el.textContent=target.toLocaleString('en-IN');
-        }
-      }
-
+    if(progress<1){
       requestAnimationFrame(frame);
+    }else{
+      el.textContent=target.toLocaleString("en-IN");
     }
+  }
 
-    const counterObserver=new IntersectionObserver(
-      entries=>entries.forEach(entry=>{
+  requestAnimationFrame(frame);
+}
 
-        if(!entry.isIntersecting)return;
+const counterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
 
-        const el=entry.target;
+    if(!entry.isIntersecting)return;
 
-        animateCounter(
-          el,
-          Number(el.dataset.target),
-          el.classList.contains('price-counter')?1900:1500
+    const el=entry.target;
+
+    animateCounter(
+      el,
+      Number(el.dataset.target),
+      el.classList.contains("price-counter")?1900:1500
+    );
+
+    counterObserver.unobserve(el);
+  });
+},{threshold:.35});
+
+document.querySelectorAll(".counter,.price-counter").forEach(el=>{
+  counterObserver.observe(el);
+});
+
+
+// SKILL BAR ANIMATION
+
+const skillObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+
+      entry.target.style.width=
+        entry.target.dataset.width;
+
+      skillObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.4});
+
+document.querySelectorAll(".skill-fill").forEach(el=>{
+  skillObserver.observe(el);
+});
+
+
+// ROTATING HERO TEXT
+
+const role=document.getElementById("typingText");
+
+const roles=[
+  "Student",
+  "Web Designer",
+  "Cricketer",
+  "Coder",
+  "Creative Explorer"
+];
+
+let roleIndex=0;
+let charIndex=0;
+let deleting=false;
+
+function typeRole(){
+
+  const word=roles[roleIndex];
+
+  role.textContent=deleting
+    ?word.slice(0,charIndex-1)
+    :word.slice(0,charIndex+1);
+
+  charIndex+=deleting?-1:1;
+
+  let delay=deleting?45:85;
+
+  if(!deleting&&charIndex===word.length){
+    deleting=true;
+    delay=1100;
+  }
+
+  else if(deleting&&charIndex===0){
+    deleting=false;
+    roleIndex=(roleIndex+1)%roles.length;
+    delay=280;
+  }
+
+  setTimeout(typeRole,delay);
+}
+
+typeRole();
+
+
+// ACTIVE NAVIGATION
+
+const sectionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+
+      document.querySelectorAll(".nav-links a").forEach(link=>{
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href")==="#"+entry.target.id
         );
-
-        counterObserver.unobserve(el);
-
-      }),
-      {threshold:.35}
-    );
-
-    document.querySelectorAll('.counter,.price-counter').forEach(el=>{
-      counterObserver.observe(el);
-    });
-
-
-    // SKILL BAR ANIMATION
-    const skillObserver=new IntersectionObserver(
-      entries=>entries.forEach(entry=>{
-        if(entry.isIntersecting){
-
-          entry.target.style.width=
-            entry.target.dataset.width;
-
-          skillObserver.unobserve(entry.target);
-        }
-      }),
-      {threshold:.4}
-    );
-
-    document.querySelectorAll('.skill-fill').forEach(el=>{
-      skillObserver.observe(el);
-    });
-
-
-    // ACTIVE NAVIGATION HIGHLIGHT
-    const sectionObserver=new IntersectionObserver(
-      entries=>entries.forEach(entry=>{
-        if(entry.isIntersecting){
-
-          document.querySelectorAll('.nav-links a').forEach(a=>{
-            a.classList.toggle(
-              'active',
-              a.getAttribute('href')==='#'+entry.target.id
-            );
-          });
-
-        }
-      }),
-      {rootMargin:'-25% 0px -60% 0px'}
-    );
-
-    document.querySelectorAll('main section[id]').forEach(section=>{
-      sectionObserver.observe(section);
-    });
-
-
-    // ROTATING ROLE TEXT
-    const role=document.getElementById('typingText');
-
-    const roles=[
-      'Student',
-      'Web Designer',
-      'Cricketer',
-      'Coder',
-      'Creative Explorer'
-    ];
-
-    let roleIndex=0;
-    let charIndex=0;
-    let deleting=false;
-
-    function typeRole(){
-
-      const word=roles[roleIndex];
-
-      role.textContent=
-        deleting
-          ?word.slice(0,charIndex-1)
-          :word.slice(0,charIndex+1);
-
-      charIndex+=deleting?-1:1;
-
-      let delay=deleting?45:85;
-
-      if(!deleting&&charIndex===word.length){
-        deleting=true;
-        delay=1100;
-      }else if(deleting&&charIndex===0){
-        deleting=false;
-        roleIndex=(roleIndex+1)%roles.length;
-        delay=280;
-      }
-
-      setTimeout(typeRole,delay);
+      });
     }
+  });
+},{rootMargin:"-25% 0px -60% 0px"});
 
-    typeRole();
-
-
-    // EASTER EGG: TAP BRAND FIVE TIMES
-    let brandTaps=0;
-    let brandTapTimer;
-
-    document.querySelector('.brand').addEventListener('click',e=>{
-
-      brandTaps++;
-
-      clearTimeout(brandTapTimer);
-
-      brandTapTimer=setTimeout(()=>{
-        brandTaps=0;
-      },1500);
-
-      if(brandTaps>=5){
-
-        e.preventDefault();
-
-        document.getElementById('secretMessage').hidden=false;
-
-        document.getElementById('command-center').scrollIntoView({
-          behavior:'smooth'
-        });
-
-        brandTaps=0;
-      }
-    });
+document.querySelectorAll("main section[id]").forEach(section=>{
+  sectionObserver.observe(section);
+});
 
 
-    // CURRENT YEAR
-    document.getElementById('year').textContent=
-      new Date().getFullYear();
+// AUTOMATIC YEAR
 
-  </script>
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
