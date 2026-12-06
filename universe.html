@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>My Universe | Aditya Verse</title>
+
+<meta name="description" content="Explore the digital universe of Aditya Kumar Jha — websites, apps and creative projects built under Aditya Verse.">
+<meta name="author" content="Aditya Kumar Jha">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#08080b">
+
+<link rel="canonical" href="https://aditya-verse.netlify.app/universe.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#08080b;
+  --surface:#111116;
+  --surface2:#19191f;
+  --text:#f7f5f2;
+  --muted:#aaa5ad;
+  --red:#ef233c;
+  --gold:#d6ad62;
+  --line:rgba(255,255,255,.1);
+  --max:1180px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 10%,rgba(239,35,60,.1),transparent 35%),
+    radial-gradient(ellipse at 90% 60%,rgba(214,173,98,.06),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.container{
+  width:min(var(--max),90%);
+  margin:auto;
+}
+
+/* TOP BAR */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(8,8,11,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.brand{
+  font:800 22px Manrope,sans-serif;
+  letter-spacing:-1px;
+}
+
+.brand span{
+  color:var(--red);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.nav-links a{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  transition:.25s;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
+
+.nav-links .home-link{
+  color:var(--gold);
+  border:1px solid rgba(214,173,98,.35);
+  padding:9px 13px;
+  border-radius:5px;
+}
+
+/* HERO */
+
+.hero{
+  padding:95px 0 65px;
+  text-align:center;
+  position:relative;
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.hero h1{
+  font:800 clamp(43px,8vw,86px)/1.05 Manrope,sans-serif;
+  letter-spacing:-3px;
+  margin:18px 0;
+  text-transform:uppercase;
+}
+
+.hero h1 span{
+  background:linear-gradient(100deg,var(--red),#ff6570 45%,var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  max-width:650px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+}
+
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:12px 20px;
+  min-height:45px;
+  background:var(--red);
+  border:1px solid var(--red);
+  border-radius:5px;
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  background:transparent;
+  color:var(--text);
+}
+
+.btn.secondary{
+  background:transparent;
+  border-color:var(--line);
+  color:var(--text);
+}
+
+.btn.secondary:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:0 auto 65px;
+  max-width:720px;
+}
+
+.stat{
+  padding:20px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  text-align:center;
+}
+
+.stat strong{
+  display:block;
+  font:800 32px Manrope,sans-serif;
+  color:var(--gold);
+}
+
+.stat span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-top:4px;
+}
+
+/* PROJECT SECTION */
+
+.section{
+  padding:25px 0 85px;
+}
+
+.section-head{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section-head h2{
+  font:800 clamp(29px,5vw,45px)/1.15 Manrope,sans-serif;
+  margin:10px 0;
+}
+
+.section-head p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* SEARCH */
+
+.controls{
+  max-width:850px;
+  margin:0 auto 35px;
+}
+
+.search-box{
+  position:relative;
+  margin-bottom:18px;
+}
+
+.search-box input{
+  width:100%;
+  min-height:55px;
+  padding:0 20px 0 50px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--text);
+  outline:none;
+  font-size:13px;
+  transition:border-color .25s;
+}
+
+.search-box input:focus{
+  border-color:var(--gold);
+}
+
+.search-icon{
+  position:absolute;
+  left:19px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--gold);
+  font-size:18px;
+}
+
+.filters{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.filter-btn{
+  padding:9px 16px;
+  border:1px solid var(--line);
+  border-radius:50px;
+  background:var(--surface);
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+
+/* PROJECT GRID */
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.project-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:280px;
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:linear-gradient(145deg,var(--surface),rgba(255,255,255,.015));
+  overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  animation:cardIn .55s both;
+}
+
+@keyframes cardIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.project-card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transition:width .4s;
+}
+
+.project-card:hover:before{
+  width:100%;
+}
+
+.project-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(214,173,98,.5);
+  box-shadow:0 20px 45px rgba(0,0,0,.2);
+}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.project-number{
+  color:var(--red);
+  font:800 11px Manrope,sans-serif;
+  letter-spacing:2px;
+}
+
+.category{
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--gold);
+  border:1px solid rgba(214,173,98,.3);
+  border-radius:50px;
+  padding:5px 9px;
+}
+
+.project-icon{
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  margin:25px 0 12px;
+  border-radius:13px;
+  border:1px solid rgba(214,173,98,.22);
+  background:rgba(214,173,98,.05);
+  color:var(--gold);
+  font-size:25px;
+  font-weight:800;
+}
+
+.project-card h3{
+  font:800 19px Manrope,sans-serif;
+  margin-bottom:8px;
+}
+
+.project-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  flex:1;
+  margin-bottom:22px;
+}
+
+.project-link{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+  transition:color .2s;
+}
+
+.project-link:hover{
+  color:var(--red);
+}
+
+.project-link span{
+  font-size:17px;
+  transition:transform .2s;
+}
+
+.project-link:hover span{
+  transform:translate(3px,-3px);
+}
+
+/* EMPTY RESULT */
+
+.no-results{
+  display:none;
+  text-align:center;
+  padding:50px 20px;
+  border:1px dashed var(--line);
+  border-radius:8px;
+  color:var(--muted);
+}
+
+.no-results.show{
+  display:block;
+}
+
+.no-results h3{
+  color:var(--text);
+  margin-bottom:8px;
+}
+
+/* CTA */
+
+.cta{
+  margin:0 auto 85px;
+  padding:45px 25px;
+  text-align:center;
+  border:1px solid rgba(214,173,98,.3);
+  border-radius:10px;
+  background:
+    radial-gradient(ellipse at center,rgba(239,35,60,.1),transparent 70%),
+    var(--surface);
+}
+
+.cta h2{
+  font:800 clamp(27px,4vw,40px) Manrope,sans-serif;
+  margin:12px 0;
+}
+
+.cta p{
+  max-width:600px;
+  margin:0 auto 22px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* FOOTER */
+
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-brand{
+  font:800 21px Manrope,sans-serif;
+  color:var(--text);
+  margin-bottom:8px;
+}
+
+.footer-brand span{
+  color:var(--red);
+}
+
+.footer-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin:13px 0;
+}
+
+.footer-links a{
+  color:var(--gold);
+  font-weight:700;
+}
+
+.footer-links a:hover{
+  color:var(--red);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+  .project-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px){
+  .nav{
+    min-height:65px;
+  }
+
+  .brand{
+    font-size:19px;
+  }
+
+  .nav-links{
+    gap:12px;
+  }
+
+  .nav-links a{
+    font-size:10px;
+  }
+
+  .hero{
+    padding:65px 0 45px;
+  }
+
+  .hero h1{
+    letter-spacing:-2px;
+  }
+
+  .stats{
+    gap:8px;
+    margin-bottom:50px;
+  }
+
+  .stat{
+    padding:15px 8px;
+  }
+
+  .stat strong{
+    font-size:25px;
+  }
+
+  .stat span{
+    font-size:8px;
+    letter-spacing:1px;
+  }
+
+  .project-grid{
+    grid-template-columns:1fr;
+  }
+
+  .project-card{
+    min-height:260px;
+  }
+
+  .section{
+    padding-bottom:65px;
+  }
+
+  .cta{
+    margin-bottom:65px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *:before,
+  *:after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav container">
+    <a class="brand" href="index.html">ADITYA VERSE<span>.</span></a>
+
+    <div class="nav-links">
+      <a href="index.html" class="home-link">← Main Portfolio</a>
+      <a href="#websites">Websites</a>
+      <a href="#apps">Apps</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container">
+
+    <span class="eyebrow">ADITYA VERSE / DIGITAL COLLECTION</span>
+
+    <h1>
+      MY DIGITAL<br>
+      <span>UNIVERSE.</span>
+    </h1>
+
+    <p>
+      Welcome to my digital universe — a collection of websites,
+      apps and creative projects built with curiosity, code and imagination.
+      Explore my work and open any project to experience it.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#websites">Explore Projects ↓</a>
+      <a class="btn secondary" href="index.html">Back to Portfolio ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+
+<div class="container">
+  <div class="stats">
+
+    <div class="stat">
+      <strong>07</strong>
+      <span>WEBSITES</span>
+    </div>
+
+    <div class="stat">
+      <strong>04</strong>
+      <span>APPS</span>
+    </div>
+
+    <div class="stat">
+      <strong>11</strong>
+      <span>PROJECT LISTINGS</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- WEBSITE SECTION -->
+
+<section class="section" id="websites">
+<div class="container">
+
+  <div class="section-head">
+    <span class="eyebrow">01 / WEBSITE COLLECTION</span>
+    <h2>Websites I've <span style="color:var(--red)">created.</span></h2>
+    <p>Explore my website projects and digital platforms.</p>
+  </div>
+
+  <!-- SEARCH AND FILTER -->
+
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input
+        type="search"
+        id="websiteSearch"
+        placeholder="Search websites..."
+        aria-label="Search websites">
+    </div>
+
+    <div class="filters" id="websiteFilters">
+      <button class="filter-btn active" data-filter="all">All Websites</button>
+      <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+      <button class="filter-btn" data-filter="education">Education</button>
+      <button class="filter-btn" data-filter="tools">Tools & Platforms</button>
+      <button class="filter-btn" data-filter="fitness">Fitness</button>
+    </div>
+  </div>
+
+  <div class="project-grid" id="websiteGrid">
+
+    <article class="project-card" data-category="tools">
+      <div class="card-top">
+        <span class="project-number">WEB / 01</span>
+        <span class="category">TOOLS & PLATFORMS</span>
+      </div>
+      <div class="project-icon">⌘</div>
+      <h3>Aditya Verse Campus OS</h3>
+      <p>A school-focused digital platform from the Aditya Verse project collection.</p>
+      <a class="project-link" href="https://aditya-verse-os.netlify.app/" target="_blank" rel="noopener">
+        Open Website <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="tools">
+      <div class="card-top">
+        <span class="project-number">WEB / 02</span>
+        <span class="category">SOCIAL PLATFORM</span>
+      </div>
+      <div class="project-icon">∞</div>
+      <h3>BuddyLoop</h3>
+      <p>A social and community-style project designed to connect people through a digital experience.</p>
+      <a class="project-link" href="https://buddyloop.netlify.app/" target="_blank" rel="noopener">
+        Open Website <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="portfolio">
+      <div class="card-top">
+        <span class="project-number">WEB / 03</span>
+        <span class="category">PORTFOLIO</span>
+      </div>
+      <div class="project-icon">AV</div>
+      <h3>Aditya Verse 2.0</h3>
+      <p>A newer version of my personal digital portfolio and creative identity.</p>
+      <a class="project-link" href="https://aditya-verse2.netlify.app/" target="_blank" rel="noopener">
+        Open Website <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="tools">
+      <div class="card-top">
+        <span class="project-number">WEB / 04</span>
+        <span class="category">PRODUCTIVITY</span>
+      </div>
+      <div class="project-icon">▤</div>
+      <h3>Vridaan Excel Expert</h3>
+      <p>An Excel-focused project for spreadsheet learning, productivity and related tools.</p>
+      <a class="project-link" href="https://vridaan-excel-expert.netlify.app/" target="_blank" rel="noopener">
+        Open Website <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="fitness">
+      <div class="card-top">
+        <span class="project-number">WEB / 05</span>
+        <span class="category">FITNESS</span>
+      </div>
+      <div class="project-icon">✦</div>
+      <h3>Gym Professional By Home</h3>
+      <p>A home-fitness project featuring exercise learning and workout-related content.</p>
+      <a class="project-link" href="https://gymprofessional.netlify.app/" target="_blank" rel="noopener">
+        Open Website <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="tools">
+      <div class="card-top">
+        <span class="project-number">WEB / 06</span>
+        <span class="category">AI & DEVELOPMENT</span>
+      </div>
+      <div class="project-icon">✳</div>
+      <h3>WebForge AI</h3>
+      <p>A web-development project exploring AI-assisted website creation and digital tools.</p>
+      <a class="project-link" href="https://webforge-ai.netlify.app/" target="_blank" rel="noopener">
+        Open Website <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="education">
+      <div class="card-top">
+        <span class="project-number">WEB / 07</span>
+        <span class="category">EDUCATION</span>
+      </div>
+      <div class="project-icon">📚</div>
+      <h3>Padhai Karo</h3>
+      <p>An educational platform created to help students explore learning resources.</p>
+      <a class="project-link" href="https://padhai-karo.netlify.app/" target="_blank" rel="noopener">
+        Open Website <span>↗</span>
+      </a>
+    </article>
+
+  </div>
+
+  <div class="no-results" id="websiteEmpty">
+    <h3>No website found</h3>
+    <p>Try another search term or choose a different category.</p>
+  </div>
+
+</div>
+</section>
+
+<!-- APPS SECTION -->
+
+<section class="section" id="apps">
+<div class="container">
+
+  <div class="section-head">
+    <span class="eyebrow">02 / APPLICATION COLLECTION</span>
+    <h2>Apps & <span style="color:var(--red)">digital tools.</span></h2>
+    <p>Open my app projects and explore their features.</p>
+  </div>
+
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input
+        type="search"
+        id="appSearch"
+        placeholder="Search apps..."
+        aria-label="Search apps">
+    </div>
+
+    <div class="filters" id="appFilters">
+      <button class="filter-btn active" data-filter="all">All Apps</button>
+      <button class="filter-btn" data-filter="social">Social</button>
+      <button class="filter-btn" data-filter="education">Education</button>
+      <button class="filter-btn" data-filter="utility">Utilities</button>
+    </div>
+  </div>
+
+  <div class="project-grid" id="appGrid">
+
+    <article class="project-card" data-category="social">
+      <div class="card-top">
+        <span class="project-number">APP / 01</span>
+        <span class="category">SOCIAL</span>
+      </div>
+      <div class="project-icon">∞</div>
+      <h3>BuddyLoop App</h3>
+      <p>Access the BuddyLoop digital platform and explore its social features.</p>
+      <a class="project-link" href="https://buddyloop.netlify.app/" target="_blank" rel="noopener">
+        Launch App <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="education">
+      <div class="card-top">
+        <span class="project-number">APP / 02</span>
+        <span class="category">EDUCATION</span>
+      </div>
+      <div class="project-icon">📚</div>
+      <h3>Padhai Karo App</h3>
+      <p>Open the Padhai Karo learning platform and explore student resources.</p>
+      <a class="project-link" href="https://padhai-karo.netlify.app/" target="_blank" rel="noopener">
+        Launch App <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="utility">
+      <div class="card-top">
+        <span class="project-number">APP / 03</span>
+        <span class="category">APP PLATFORM</span>
+      </div>
+      <div class="project-icon">NS</div>
+      <h3>NSC App</h3>
+      <p>A dedicated app project hosted through a Cloudflare Workers address.</p>
+      <a class="project-link" href="https://nsc-app.adityakumarjha-1829.workers.dev" target="_blank" rel="noopener">
+        Launch App <span>↗</span>
+      </a>
+    </article>
+
+    <article class="project-card" data-category="utility">
+      <div class="card-top">
+        <span class="project-number">APP / 04</span>
+        <span class="category">FINANCE UTILITY</span>
+      </div>
+      <div class="project-icon">₹</div>
+      <h3>Kharcha Dost</h3>
+      <p>A personal expense-tracking project for managing everyday spending.</p>
+      <a class="project-link" href="https://kharcha-dost.adityakumarjha-1829.workers.dev" target="_blank" rel="noopener">
+        Launch App <span>↗</span>
+      </a>
+    </article>
+
+  </div>
+
+  <div class="no-results" id="appEmpty">
+    <h3>No app found</h3>
+    <p>Try another search term or choose a different category.</p>
+  </div>
+
+</div>
+</section>
+
+<!-- CTA -->
+
+<section class="container">
+  <div class="cta">
+    <span class="eyebrow">THE CREATOR BEHIND THE PROJECTS</span>
+    <h2>Want to explore more?</h2>
+    <p>Visit my main portfolio to learn more about my journey, services, cricket and creative work.</p>
+    <a class="btn" href="index.html">Back to Aditya Verse ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+
+  <div class="footer-brand">ADITYA VERSE<span>.</span></div>
+
+  <p>© <span id="year"></span> Aditya Kumar Jha</p>
+
+  <div class="footer-links">
+    <a href="index.html">Main Portfolio</a>
+    <a href="https://aditya-verse-studio.netlify.app/" target="_blank" rel="noopener">Studio ↗</a>
+    <a href="https://aditya-verse.netlify.app/">Aditya Verse</a>
+  </div>
+
+  <p>Made By Aditya Kumar Jha</p>
+
+</div>
+</footer>
+
+<script>
+/* AUTOMATIC YEAR */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* PROJECT SEARCH + CATEGORY FILTER */
+function setupProjectFilter(gridId,searchId,filtersId,emptyId){
+  const grid = document.getElementById(gridId);
+  const search = document.getElementById(searchId);
+  const filters = document.getElementById(filtersId);
+  const empty = document.getElementById(emptyId);
+
+  const cards = [...grid.querySelectorAll(".project-card")];
+  const buttons = [...filters.querySelectorAll(".filter-btn")];
+
+  let activeFilter = "all";
+
+  function updateCards(){
+    const query = search.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const category = card.dataset.category;
+      const text = card.textContent.toLowerCase();
+
+      const matchesFilter =
+        activeFilter === "all" || category === activeFilter;
+
+      const matchesSearch =
+        query === "" || text.includes(query);
+
+      const visible = matchesFilter && matchesSearch;
+
+      card.style.display = visible ? "flex" : "none";
+
+      if(visible){
+        visibleCount++;
+      }
+    });
+
+    empty.classList.toggle("show",visibleCount===0);
+  }
+
+  search.addEventListener("input",updateCards);
+
+  buttons.forEach(button => {
+    button.addEventListener("click",() => {
+      buttons.forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      activeFilter = button.dataset.filter;
+      updateCards();
+    });
+  });
+
+  updateCards();
+}
+
+/* INITIALIZE BOTH COLLECTIONS */
+setupProjectFilter(
+  "websiteGrid",
+  "websiteSearch",
+  "websiteFilters",
+  "websiteEmpty"
+);
+
+setupProjectFilter(
+  "appGrid",
+  "appSearch",
+  "appFilters",
+  "appEmpty"
+);
+</script>
+
+</body>
+</html>
